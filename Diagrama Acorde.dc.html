@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="position:relative;width:270px;height:360px;background:{{ cardBg }};box-shadow:{{ cardRing }};border-radius:18px;font-family:Calibri,Carlito,sans-serif;zoom:{{ zoom }};user-select:none">
+  <div onClick="{{ playChord }}" style="position:absolute;left:0;right:0;top:12px;text-align:center;font-family:Cambria,Caladea,Georgia,serif;font-size:50px;font-weight:700;color:{{ nameCol }};cursor:{{ nameCursor }}">{{ chord }}</div>
+  <sc-for list="{{ marks }}" as="m" hint-placeholder-count="6"><div onClick="{{ m.click }}" style="position:absolute;left:{{ m.left }}px;top:85px;width:38px;height:38px;margin-left:-19px;border-radius:50%;background:{{ m.bg }};text-align:center;font-size:28px;font-weight:700;line-height:38px;color:{{ m.c }};cursor:{{ m.cur }}">{{ m.t }}</div></sc-for>
+  <sc-for list="{{ strings }}" as="s" hint-placeholder-count="6"><div style="position:absolute;left:{{ s.left }}px;top:126px;width:{{ s.w }}px;height:200px;background:{{ lineCol }}"></div></sc-for>
+  <sc-for list="{{ frets }}" as="f" hint-placeholder-count="5"><div style="position:absolute;left:{{ f.left }}px;top:{{ f.top }}px;width:{{ f.w }}px;height:{{ f.h }}px;background:{{ lineCol }}"></div></sc-for>
+  <sc-for list="{{ cells }}" as="c" hint-placeholder-count="24"><div onClick="{{ c.click }}" style="position:absolute;left:{{ c.left }}px;top:{{ c.top }}px;width:38px;height:50px;margin-left:-19px;cursor:pointer" style-hover="background:rgba(197,220,240,.18)"></div></sc-for>
+  <sc-for list="{{ bars }}" as="b" hint-placeholder-count="1"><div onClick="{{ b.click }}" style="position:absolute;left:{{ b.left }}px;top:{{ b.top }}px;width:{{ b.w }}px;height:26px;border-radius:13px;background:{{ b.bg }};color:#1A3A5C;pointer-events:{{ b.pe }};cursor:pointer"><div style="width:38px;text-align:center;font-size:22px;font-weight:700;line-height:26px">{{ b.f }}</div></div></sc-for>
+  <sc-for list="{{ dots }}" as="p" hint-placeholder-count="3"><div onClick="{{ p.click }}" style="position:absolute;left:{{ p.left }}px;top:{{ p.top }}px;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:{{ p.bg }};color:#1A3A5C;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;cursor:pointer">{{ p.f }}</div></sc-for>
+  <sc-if value="{{ hasTip }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;right:calc(100% + 0.5em);top:{{ tipTop }}px;transform:translateY(-50%);z-index:20;pointer-events:none;background:#FFF2C4;color:#132C4A;border-radius:0.4em;padding:0.18em 0.55em;font-family:Cambria,Caladea,Georgia,serif;font-size:{{ tipFs }}px;font-weight:700;line-height:1.15;text-align:center;white-space:pre-line;box-shadow:0 4px 14px rgba(0,0,0,.3)">{{ tipText }}<div aria-hidden="true" style="position:absolute;right:-0.22em;top:50%;width:0.44em;height:0.44em;background:#FFF2C4;transform:translateY(-50%) rotate(45deg)"></div></div></sc-if>
+  <sc-if value="{{ hasBase }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:0;top:131px;width:46px;text-align:right;white-space:nowrap;line-height:40px;font-size:34px;font-weight:700;color:{{ lineCol }}">{{ baseText }}</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:270,&quot;height&quot;:360},&quot;chord&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Am&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;frets&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;x02210&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;fingers&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;002310&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;base&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:1,&quot;tsType&quot;:&quot;number&quot;},&quot;scale&quot;:{&quot;editor&quot;:&quot;float&quot;,&quot;default&quot;:1,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:0.5,&quot;max&quot;:2,&quot;step&quot;:0.1},&quot;hl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;000000&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;barre&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;fixed&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;outline&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  key() { const p = this.props; return 'dgm:' + (p.chord || '') + ':' + (p.frets || '') + ':' + (p.base || 1); }
+  init() {
+    const p = this.props, fr = String(p.frets || 'xxxxxx'), fg = String(p.fingers || '000000');
+    return { fr: fr.split('').slice(0, 6).map(x => x === 'a' ? '10' : x === 'b' ? '11' : x === 'c' ? '12' : x), fg: fg.split('').slice(0, 6) };
+  }
+  get cur() {
+    if (!this.state.d) {
+      let d = null;
+      try { d = JSON.parse(localStorage.getItem(this.key())); } catch (e) {}
+      this.state.d = d && d.fr && d.fr.length === 6 ? d : this.init();
+    }
+    return this.state.d;
+  }
+  save(d) { try { localStorage.setItem(this.key(), JSON.stringify(d)); } catch (e) {} this.setState({ d }); }
+  play(frets, gap) { try { window.dispatchEvent(new CustomEvent('dgm-play', { detail: { frets, gap } })); } catch (e) {} }
+  enc(c) { return c === '10' ? 'a' : c === '11' ? 'b' : c === '12' ? 'c' : c; }
+  note(s, c) { const f = ['x', 'x', 'x', 'x', 'x', 'x']; f[s] = this.enc(c); this.play(f.join(''), 0); }
+  nm(s, c) {
+    const L = ['C', 'D', 'E', 'F', 'G', 'A', 'B'], LP = [0, 2, 4, 5, 7, 9, 11], OFF = [0, 1, 1, 2, 2, 3, 4, 4, 5, 5, 6, 6];
+    const FB = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
+    const pc = ([40, 45, 50, 55, 59, 64][s] + parseInt(c, 10)) % 12;
+    const m = String(this.props.chord || '').match(/^([A-G])([♯♭#b]?)/);
+    if (!m) return FB[pc];
+    const r = L.indexOf(m[1]), rp = (LP[r] + (m[2] === '♯' || m[2] === '#' ? 1 : m[2] === '♭' || m[2] === 'b' ? -1 : 0) + 12) % 12;
+    const li = (r + OFF[(pc - rp + 12) % 12]) % 7;
+    let df = (pc - LP[li] + 12) % 12; if (df > 6) df -= 12;
+    return df === 0 ? L[li] : df === 1 ? L[li] + '♯' : df === -1 ? L[li] + '♭' : FB[pc];
+  }
+  tip(text, y) {
+    const id = (this._tid = (this._tid || 0) + 1);
+    this.setState({ tip: { text, y, id } });
+    setTimeout(() => { if (this.state.tip && this.state.tip.id === id) this.setState({ tip: null }); }, 2200);
+  }
+  chordTip(fr) {
+    const names = [];
+    fr.forEach((c, i) => { if (c !== 'x') names.push(this.nm(i, c)); });
+    this.tip(names.reverse().join('\n'), 225);
+  }
+  renderVals() {
+    const p = this.props, base = Number(p.base || 1), hl = String(p.hl || '000000'), bp = String(p.barre || '').split(',').map(Number), bar = bp.length === 3 && bp.every(n => !isNaN(n)) ? bp : null;
+    const fixed = !!p.fixed && String(p.fixed) !== '0' && String(p.fixed) !== 'false';
+    const out = !!p.outline && String(p.outline) !== '0' && String(p.outline) !== 'false';
+    const INK = '#1A3A5C';
+    const d = fixed ? this.init() : this.cur;
+    const Z = Number(p.scale || 1) || 1, sn = v => Math.round(v * Z) / Z;
+    const X = i => 50 + i * 38, strings = [], marks = [], dots = [], cells = [];
+    const upd = fn => { const n = { fr: d.fr.slice(), fg: d.fg.slice() }; fn(n); this.save(n); };
+    const noop = () => {};
+    for (let i = 0; i < 6; i++) {
+      { const sw = Math.max(1, Math.round(3.5 * Z)) / Z; strings.push({ left: sn(X(i) - sw / 2), w: sw }); }
+      const c = d.fr[i];
+      const isDot = c !== 'x' && c !== '0', hi = hl[i] === '1';
+      if (!isDot) marks.push({ left: X(i), t: c === 'x' ? '×' : '○', bg: hi && c === '0' ? '#7AABD0' : 'transparent', c: hi && c === '0' ? '#1A3A5C' : (out ? INK : '#7AABD0'), cur: fixed && c === 'x' ? 'default' : 'pointer', click: fixed ? (c === '0' ? () => { this.note(i, '0'); this.tip(this.nm(i, '0'), 104); } : noop) : () => upd(n => { n.fr[i] = c === 'x' ? '0' : 'x'; n.fg[i] = '0'; }) });
+      else {
+        marks.push({ left: X(i), t: '', bg: 'transparent', c: '#7AABD0', cur: fixed ? 'default' : 'pointer', click: fixed ? noop : () => upd(n => { n.fr[i] = 'x'; n.fg[i] = '0'; }) });
+        const f = d.fg[i] && d.fg[i] !== '0' ? d.fg[i] : '';
+        if (!(bar && i >= bar[1] && i <= bar[2] && Number(c) === bar[0])) dots.push({ left: X(i), top: 126 + (Number(c) - base) * 50 + 25, f, bg: hi ? '#7AABD0' : '#C58C42', click: fixed ? () => { this.note(i, c); this.tip(this.nm(i, c), 126 + (Number(c) - base) * 50 + 25); } : () => upd(n => { const nx = (Number(n.fg[i]) || 0) + 1; if (nx > 4) { n.fr[i] = 'x'; n.fg[i] = '0'; } else n.fg[i] = String(nx); }) });
+      }
+      if (!fixed) for (let r = 0; r < 4; r++) cells.push({ left: X(i), top: 126 + r * 50, click: () => upd(n => { n.fr[i] = String(base + r); n.fg[i] = '0'; }) });
+    }
+    const frets = [0, 1, 2, 3, 4].map(k => { const h = Math.max(1, Math.round((k === 0 ? 8 : 2) * Z)) / Z; return { left: sn(45), w: Math.round(200 * Z) / Z, top: sn(125 + k * 50), h }; });
+    const bars = bar ? [{ left: X(bar[1]) - 19, w: X(bar[2]) - X(bar[1]) + 38, top: 126 + (bar[0] - base) * 50 + 25 - 13, f: d.fg[bar[1]] && d.fg[bar[1]] !== '0' ? d.fg[bar[1]] : '1', bg: [0, 1, 2, 3, 4, 5].some(k => k >= bar[1] && k <= bar[2] && hl[k] === '1' && Number(d.fr[k]) === bar[0]) ? '#7AABD0' : '#C58C42', pe: fixed ? 'auto' : 'none', click: fixed ? () => { this.note(bar[1], String(bar[0])); this.tip(this.nm(bar[1], String(bar[0])), 126 + (bar[0] - base) * 50 + 25); } : noop }] : [];
+    return { zoom: Number(p.scale || 1), chord: p.chord, cardBg: out ? (p.bg || '#FFFFFF') : '#1A3A5C', cardRing: out ? 'inset 0 0 0 4px #1A3A5C' : 'none', nameCol: out ? INK : '#FFFDF6', lineCol: out ? INK : '#C5DCF0', strings, marks, dots, bars, cells, frets, hasBase: base > 1, baseText: base + 'ª', nameCursor: fixed ? 'pointer' : 'default', playChord: fixed ? () => { this.play(d.fr.map(c => this.enc(c)).join(''), 0.06); this.chordTip(d.fr); } : noop, hasTip: fixed && !!this.state.tip, tipTop: this.state.tip ? this.state.tip.y : 0, tipText: this.state.tip ? this.state.tip.text : '', tipFs: Math.round(20 / Number(p.scale || 1)) };
+  }
+}
+</script>
+</body>
+</html>
