@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 10 - Acordes Tétrades (interativa)</title>
+<meta name="claude:search" content="Apostila da Aula 10 de violão em HTML, adaptada para a tela, sem margens de encadernação.">
+
+<style>
+@font-face{font-family:Cambria;src:url(assets/fonts/font01.ttf);font-weight:normal;font-style:normal}
+@font-face{font-family:Cambria;src:url(assets/fonts/font02.ttf);font-weight:bold;font-style:normal}
+@font-face{font-family:Cambria;src:url(assets/fonts/font03.ttf);font-weight:normal;font-style:italic}
+@font-face{font-family:Cambria;src:url(assets/fonts/font04.ttf);font-weight:bold;font-style:italic}
+@font-face{font-family:Calibri;src:url(assets/fonts/font05.ttf);font-weight:normal;font-style:normal}
+@font-face{font-family:Calibri;src:url(assets/fonts/font06.ttf);font-weight:bold;font-style:normal}
+@font-face{font-family:Calibri;src:url(assets/fonts/font07.ttf);font-weight:normal;font-style:italic}
+@font-face{font-family:Calibri;src:url(assets/fonts/font08.ttf);font-weight:bold;font-style:italic}
+</style></head>
+<body>
+
+
+<style>
+body{margin:0;background:#132C4A}
+.sumario-item{display:flex;align-items:center;gap:10px;width:100%;padding:0;border:none;background:transparent;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.sumario-item:hover{color:#9A6524}
+.sumario-item:focus-visible{outline:2px solid #C58C42;outline-offset:3px;border-radius:4px}
+.violao-btn{flex:none;padding:0;border:none;background:transparent;cursor:pointer;transition:transform .15s;display:block}
+.violao-btn:hover{transform:scale(1.12) rotate(-6deg)}
+.violao-btn:active{transform:scale(.96) rotate(-6deg)}
+.violao-btn:focus-visible{outline:2px solid #C58C42;outline-offset:2px;border-radius:8px}
+.nota-card{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.nota-card:active{cursor:grabbing}
+.nota-card.selecionada{background:#FFF2C4 !important;border-color:#C58C42 !important;box-shadow:0 0 0 3px rgba(197,140,66,.45)}
+.nota-slot{touch-action:none;user-select:none;-webkit-user-select:none}
+.nota-slot.preenchido{cursor:grab;background:#FFF2C4 !important}
+.nota-slot.certo{background:#DFF3E2 !important;border-color:#2E7D32 !important;color:#1B5E20 !important;box-shadow:inset 0 0 0 2px #2E7D32}
+.nota-slot.errado{background:#FDE3E0 !important;border-color:#C62828 !important;color:#B71C1C !important;box-shadow:inset 0 0 0 2px #C62828}
+.conferir-btn{flex:none;border:none;border-radius:999px;background:#1A3A5C;color:#FFFDF6;padding:12px 34px;font-family:Calibri,Carlito,sans-serif;font-size:21px;font-weight:700;cursor:pointer}
+.conferir-btn:hover{background:#9A6524}
+.conferir-btn:focus-visible{outline:3px solid #C58C42;outline-offset:2px}
+.limpar-btn{flex:none;border:1.5px solid #A9C1DC;border-radius:999px;background:transparent;color:#3C5470;padding:10px 22px;font-family:Calibri,Carlito,sans-serif;font-size:19px;font-weight:700;cursor:pointer}
+.limpar-btn:hover{background:#E7EEF5}
+.limpar-btn:focus-visible{outline:3px solid #C58C42;outline-offset:2px}
+.conferir-resultado{font-size:21px;font-weight:700;color:#132C4A}
+.acoes-exercicio{position:absolute;z-index:6;display:flex;flex-direction:column}
+.acoes-exercicio .linha-botoes{display:flex;align-items:center;gap:10px}
+.acoes-topo{top:94px;right:48px;align-items:flex-end;gap:6px}
+.acoes-topo .conferir-btn{padding:7px 20px;font-size:17px}
+.acoes-topo .limpar-btn{padding:6px 14px;font-size:15px;background:#FFFFFF}
+.acoes-topo .conferir-resultado{font-size:17px;line-height:1.3;text-align:right}
+.acoes-centro{left:48px;right:48px;top:928px;align-items:center;gap:8px}
+.acoes-centro .conferir-btn{padding:8px 26px;font-size:18px}
+.acoes-centro .limpar-btn{padding:7px 18px;font-size:16px;background:#FFFFFF}
+.acoes-centro .conferir-resultado{font-size:20px;line-height:1.3;text-align:center}
+.ouvido-opcao.certo{color:#1B5E20 !important;background:#DFF3E2 !important}
+.ouvido-opcao.certo .circulo{background:#2E7D32 !important;border-color:#2E7D32 !important;box-shadow:inset 0 0 0 3px #FFFDF6}
+.ouvido-opcao.errado{color:#B71C1C !important;background:#FDE3E0 !important}
+.ouvido-opcao.errado .circulo{background:#C62828 !important;border-color:#C62828 !important;box-shadow:inset 0 0 0 3px #FFFDF6}
+.ouvido-vazia{box-shadow:inset 0 0 0 3px #C62828}
+.resposta-input.certo{border-bottom-color:#2E7D32 !important;background:#DFF3E2 !important;color:#1B5E20 !important}
+.resposta-input.errado{border-bottom-color:#C62828 !important;background:#FDE3E0 !important;color:#B71C1C !important}
+.nota-slot.alvo{border-color:#C58C42 !important;background:#FFF2C4 !important;box-shadow:0 0 0 3px rgba(197,140,66,.45)}
+
+.ouvido-opcao{flex:1;display:flex;align-items:center;gap:8px;padding:8px 6px;border:none;border-radius:10px;background:transparent;cursor:pointer;text-align:left;font-family:Cambria,Caladea,Georgia,serif;font-size:24px;font-weight:700;color:#132C4A}
+.ouvido-opcao .circulo{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #1A3A5C;box-sizing:border-box}
+.ouvido-opcao:hover{background:rgba(197,140,66,.15)}
+.ouvido-opcao:focus-visible{outline:2px solid #C58C42;outline-offset:2px}
+.ouvido-opcao[aria-pressed="true"]{color:#9A6524}
+.ouvido-opcao[aria-pressed="true"] .circulo{background:#C58C42;border-color:#9A6524;box-shadow:inset 0 0 0 3px #FFFDF6}
+.resposta-input{flex:1;min-width:0;height:32px;border:none;border-bottom:2px solid #A9C1DC;background:transparent;font-family:Cambria,Caladea,Georgia,serif;font-size:22px;font-weight:700;color:#132C4A;padding:0 6px;box-sizing:border-box}
+.resposta-input:focus{outline:none;border-bottom-color:#C58C42;background:rgba(255,242,196,.55)}
+.anotacoes-area{display:block;width:100%;height:220px;border:none;resize:none;padding:0 6px;box-sizing:border-box;background:repeating-linear-gradient(to bottom,transparent 0,transparent 42px,#A9C1DC 42px,#A9C1DC 44px);font-family:Calibri,Carlito,sans-serif;font-size:22px;line-height:44px;color:#132C4A}
+.anotacoes-area:focus{outline:2px solid #C58C42;outline-offset:2px;background-color:rgba(255,242,196,.35)}
+.anotacoes-area::placeholder{color:#9AA3AE;font-style:italic}
+.consulta-link{border:none;background:transparent;padding:0 2px;cursor:pointer;font:inherit;color:#9A6524;font-weight:700;text-decoration:underline;text-decoration-color:#C58C42;text-underline-offset:4px}
+.consulta-link:hover{color:#132C4A}
+.consulta-link:focus-visible{outline:2px solid #C58C42;outline-offset:3px;border-radius:4px}
+.pill-btn{border:1.5px solid #C58C42;border-radius:999px;background:transparent;color:#9A6524;padding:4px 18px;font-size:20px;font-weight:700;height:32px;box-sizing:border-box;display:flex;align-items:center;cursor:pointer;font-family:inherit}
+.pill-btn:hover{background:#FFF2C4}
+.pill-btn:focus-visible{outline:2px solid #C58C42;outline-offset:2px}
+.simbolo-btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-54%);padding:24px;border:none;background:transparent;cursor:pointer;border-radius:24px;display:block;text-decoration:none}
+.simbolo-btn img{display:block;width:260px;height:auto;pointer-events:none}
+.simbolo-btn:hover img{transform:scale(1.04)}
+.simbolo-btn img{transition:transform .2s}
+.simbolo-btn:focus-visible{outline:3px solid #C58C42;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.simbolo-btn img{transition:none}}
+@media print{button{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+
+<deck-stage width="794" height="1123">
+
+<section data-label="PDF pág 1" data-speaker-notes="" style="background:#FFFFFF;overflow:hidden;font-family:Calibri,Carlito,sans-serif"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;overflow:hidden"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;background:#FFFFFF;color:#132C4A;font-family:Calibri,Carlito,sans-serif">
+  <div style="position:absolute;top:84px;left:0;right:0;text-align:center"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:64px;font-weight:700;line-height:1;color:#1A3A5C">10ª</div><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:24px;font-weight:700;letter-spacing:10px;margin-top:14px;padding-left:10px;color:#9A6524">APOSTILA</div></div>
+  <div style="position:absolute;left:0;right:0;top:310px;transform:translateY(-50%);text-align:center;font-family:Cambria,Caladea,Georgia,serif;font-size:56px;font-weight:700;color:#1A3A5C">Acordes Tétrades</div>
+  <img src="assets/img/img01.png" alt="Projeto Fraterno Amor" style="position:absolute;left:50%;top:640px;height:440px;width:auto;transform:translate(-50%,-50%)">
+  <div style="position:absolute;left:0;right:0;bottom:64px;display:flex;flex-direction:column;align-items:center;gap:12px"><img src="assets/img/img02.png" alt="" style="width:38px;display:block"><div style="font-size:14px;letter-spacing:1.5px;color:#1A3A5C">Projeto Fraterno Amor</div></div>
+</div></div></section>
+
+<section data-label="PDF pág 3" data-speaker-notes="" style="background:#FFFFFF;overflow:hidden;font-family:Calibri,Carlito,sans-serif"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;overflow:hidden"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;background:#FFFFFF;color:#132C4A;font-family:Calibri,Carlito,sans-serif">
+  <div style="position:absolute;left:0;right:0;top:0;height:560px;background:#1A3A5C"></div>
+  <img src="assets/img/img03.png" alt="Projeto Fraterno Amor" style="position:absolute;top:450px;left:613px;height:220px;width:auto;transform:rotate(45deg)">
+  <img src="assets/img/img02.png" alt="Projeto Fraterno Amor" style="position:absolute;left:48px;top:44px;height:52px;width:53px">
+  <div style="position:absolute;left:116px;top:58px;font-size:20px;font-style:italic;color:#D8E2EC">Projeto Fraterno Amor</div>
+  <div style="position:absolute;right:48px;top:62px;font-size:18px;font-weight:700;letter-spacing:5px;color:#C58C42">AULA 10</div>
+  <div style="position:absolute;left:48px;right:48px;top:230px;font-family:Cambria,Caladea,Georgia,serif;font-size:66px;font-weight:700;line-height:1.02;color:#FFFDF6">Acordes Tétrades</div>
+  <div style="position:absolute;left:48px;right:48px;top:312px;font-family:Cambria,Caladea,Georgia,serif;font-size:30px;font-weight:700;color:#C58C42">Com 7, com 7M e menor com 7 (m7)</div>
+  <div style="position:absolute;left:48px;right:48px;top:372px;font-size:22px;font-style:italic;line-height:1.4;color:#D8E2EC">Fase 1: Consolidação Técnica — novos acordes: os com 7, os 7M e os menores com 7</div>
+  <div style="position:absolute;left:48px;right:48px;top:620px">
+    <div style="font-size:15px;font-weight:700;letter-spacing:3px;color:#9A6524">NESTA AULA</div>
+    <div style="margin-top:14px;display:flex;flex-direction:column;gap:12px;font-family:Cambria,Caladea,Georgia,serif;font-size:19px;font-weight:700;color:#132C4A;position:relative"><button type="button" class="sumario-item" data-goto="2" aria-label="Ir para: Oração inicial"><span>1 · Oração inicial</span><span aria-hidden="true" style="color:#C58C42;font-size:20px;line-height:1">›</span></button><button type="button" class="sumario-item" data-goto="3" aria-label="Ir para: Estrutura e monte a tétrade"><span>2 · Estrutura e monte a tétrade</span><span aria-hidden="true" style="color:#C58C42;font-size:20px;line-height:1">›</span></button><button type="button" class="sumario-item" data-goto="5" aria-label="Ir para: O 7 na música"><span>3 · O 7 na música</span><span aria-hidden="true" style="color:#C58C42;font-size:20px;line-height:1">›</span></button><button type="button" class="sumario-item" data-goto="6" aria-label="Ir para: Do acorde normal ao 7"><span>4 · Do acorde normal ao 7</span><span aria-hidden="true" style="color:#C58C42;font-size:20px;line-height:1">›</span></button><button type="button" class="sumario-item" data-goto="8" aria-label="Ir para: Os acordes com 7 e menores com 7"><span>5 · Os acordes com 7 e menores com 7</span><span aria-hidden="true" style="color:#C58C42;font-size:20px;line-height:1">›</span></button><button type="button" class="sumario-item" data-goto="11" aria-label="Ir para: 7 × 7M e treino de ouvido"><span>6 · 7 × 7M e treino de ouvido</span><span aria-hidden="true" style="color:#C58C42;font-size:20px;line-height:1">›</span></button><button type="button" class="sumario-item" data-goto="14" aria-label="Ir para: Do acorde normal ao 7M"><span>7 · Do acorde normal ao 7M</span><span aria-hidden="true" style="color:#C58C42;font-size:20px;line-height:1">›</span></button><button type="button" class="sumario-item" data-goto="15" aria-label="Ir para: Os acordes com 7M"><span>8 · Os acordes com 7M</span><span aria-hidden="true" style="color:#C58C42;font-size:20px;line-height:1">›</span></button><button type="button" class="sumario-item" data-goto="17" aria-label="Ir para: As tétrades na música"><span>9 · As tétrades na música</span><span aria-hidden="true" style="color:#C58C42;font-size:20px;line-height:1">›</span></button></div>
+  </div>
+</div></div></section>
+
+<section data-label="PDF pág 5" data-speaker-notes="" style="background:#FFFFFF;overflow:hidden;font-family:Calibri,Carlito,sans-serif"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;overflow:hidden"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;background:#FFFFFF;color:#132C4A;font-family:Calibri,Carlito,sans-serif">
+  <div style="position:absolute;left:0;right:0;top:0;height:58px;background:#FFFFFF;border-bottom:2px solid #1A3A5C;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding:0 48px"><div style="font-size:13px;font-weight:700;letter-spacing:3px;color:#9A6524">ORAÇÃO INICIAL</div><div style="font-size:13px;font-weight:700;letter-spacing:3px;color:#9AA3AE">AULA 10 · ACORDES TÉTRADES</div></div><div style="position:absolute;left:48px;right:48px;top:96px"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:34px;font-weight:700;line-height:1.1;color:#132C4A">Oração inicial</div><div style="margin-top:6px;font-size:20px;font-style:italic;color:#3C5470">Antes de tocar, rezemos juntos</div><div aria-hidden="true" style="margin-top:12px;width:90px;height:4px;border-radius:2px;background:#C58C42"></div></div><div style="position:absolute;left:48px;right:48px;top:254px;display:flex;flex-direction:column;gap:64px"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:26px;font-style:italic;line-height:1.4;color:#3C5470">Em nome do Pai, do Filho e do Espírito Santo. Amém!</div><div style="border-radius:18px;background:#E7EEF5;padding:34px 34px;min-height:420px;box-sizing:border-box"><div data-typing="1" style="font-family:Cambria,Caladea,Georgia,serif;font-size:36px;font-weight:700;line-height:1.5;color:#132C4A">Inspirai, Senhor, as nossas ações e ajudai-nos a realizá-las, para que em Vós comece e para Vós termine tudo aquilo que fizermos. Por Cristo, Senhor nosso. Amém!</div></div><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:26px;font-style:italic;line-height:1.4;color:#3C5470">Ave-Maria…</div></div><img src="assets/img/img04.png" alt="Nossa Senhora com o Menino Jesus" style="position:absolute;right:48px;bottom:84px;height:230px;width:auto;pointer-events:none"><div style="position:absolute;left:48px;right:48px;bottom:26px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #D8E2EC;padding-top:10px;font-size:14px;color:#3C5470"><span>© Projeto Fraterno Amor · Todos os direitos autorais reservados</span><span style="font-weight:700">2</span></div>
+</div></div></section>
+<section data-label="PDF pág 6" data-speaker-notes="" style="background:#FFFFFF;overflow:hidden;font-family:Calibri,Carlito,sans-serif"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;overflow:hidden"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;background:#FFFFFF;color:#132C4A;font-family:Calibri,Carlito,sans-serif">
+  <div style="position:absolute;left:0;right:0;top:0;height:58px;background:#FFFFFF;border-bottom:2px solid #1A3A5C;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding:0 48px"><div style="font-size:13px;font-weight:700;letter-spacing:3px;color:#9A6524">MOMENTO 1</div><div style="font-size:13px;font-weight:700;letter-spacing:3px;color:#9AA3AE">AULA 10 · ACORDES TÉTRADES</div></div><div style="position:absolute;left:48px;right:48px;top:96px"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:34px;font-weight:700;line-height:1.1;color:#132C4A">Estrutura da Tétrade</div><div style="margin-top:6px;font-size:20px;font-style:italic;color:#3C5470">Tríade + sétima</div><div aria-hidden="true" style="margin-top:12px;width:90px;height:4px;border-radius:2px;background:#C58C42"></div></div><div data-bp="3" style="position:absolute;left:48px;right:48px;top:214px;display:flex;flex-direction:column;gap:44px"><div style="font-size:22px;line-height:1.5;color:#132C4A;"><b style="font-family:Cambria,Caladea,Georgia,serif;font-size:26px">Da tríade à tétrade</b><br>Na Aula 5, o acorde tinha <b>3 notas</b> (tríade). A tétrade é um acorde de <b>4 notas diferentes</b>: as mesmas três de antes + a <b>sétima</b>.</div><div style="display:flex;flex-direction:column;gap:14px"><div style="font-size:22px;font-weight:700;letter-spacing:3px;color:#9A6524">AS 4 NOTAS E SEUS PAPÉIS</div><div style="display:flex;flex-direction:column;gap:12px"><div style="display:flex;align-items:center;gap:18px;padding:12px 20px;border-radius:14px;background:#E7EEF5"><div style="flex:none;width:42px;height:42px;border-radius:50%;background:#1A3A5C;color:#FFFDF6;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:20px;font-weight:700">1</div><div style="font-size:22px;line-height:1.35;color:#132C4A"><b style="font-family:Cambria,Caladea,Georgia,serif;font-size:24px">Fundamental</b><br>Dá nome ao acorde: a nota “dona da casa”</div></div><div style="display:flex;align-items:center;gap:18px;padding:12px 20px;border-radius:14px;background:#E7EEF5"><div style="flex:none;width:42px;height:42px;border-radius:50%;background:#1A3A5C;color:#FFFDF6;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:20px;font-weight:700">2</div><div style="font-size:22px;line-height:1.35;color:#132C4A"><b style="font-family:Cambria,Caladea,Georgia,serif;font-size:24px">Terça</b><br>Define se o acorde é maior ou menor</div></div><div style="display:flex;align-items:center;gap:18px;padding:12px 20px;border-radius:14px;background:#E7EEF5"><div style="flex:none;width:42px;height:42px;border-radius:50%;background:#1A3A5C;color:#FFFDF6;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:20px;font-weight:700">3</div><div style="font-size:22px;line-height:1.35;color:#132C4A"><b style="font-family:Cambria,Caladea,Georgia,serif;font-size:24px">Quinta</b><br>Preenche o som — e pode faltar sem mudar a família do acorde</div></div><div style="display:flex;align-items:center;gap:18px;padding:12px 20px;border-radius:14px;background:#FFF2C4;border:2px solid #C58C42;box-sizing:border-box"><div style="flex:none;width:42px;height:42px;border-radius:50%;background:#C58C42;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:20px;font-weight:700">4</div><div style="font-size:22px;line-height:1.35;color:#132C4A"><b style="font-family:Cambria,Caladea,Georgia,serif;font-size:24px">Sétima</b><br>A nota nova: junto com a terça, define a família — 7, 7M ou m7</div></div></div></div><div style="border-radius:16px;background:#FFF2C4;padding:16px 22px;box-sizing:border-box;font-size:22px;line-height:1.5;color:#132C4A;"><div style="display:flex;align-items:center;gap:14px"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:44px;font-weight:700;color:#132C4A;margin-right:4px">C7 =</div><div style="flex:1;border-radius:14px;background:#FFFFFF;border:2px solid #1A3A5C;text-align:center;padding:10px 0"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:46px;font-weight:700;color:#132C4A;line-height:1">C</div><div style="margin-top:6px;font-size:20px;font-weight:700;color:#132C4A">Fund.</div></div><div style="flex:1;border-radius:14px;background:#FFFFFF;border:2px solid #1A3A5C;text-align:center;padding:10px 0"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:46px;font-weight:700;color:#132C4A;line-height:1">E</div><div style="margin-top:6px;font-size:20px;font-weight:700;color:#132C4A">Terça</div></div><div style="flex:1;border-radius:14px;background:#FFFFFF;border:2px solid #1A3A5C;text-align:center;padding:10px 0"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:46px;font-weight:700;color:#132C4A;line-height:1">G</div><div style="margin-top:6px;font-size:20px;font-weight:700;color:#132C4A">Quinta</div></div><div style="flex:1;border-radius:14px;background:#1A3A5C;border:2px solid #1A3A5C;text-align:center;padding:10px 0"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:46px;font-weight:700;color:#FFF2C4;line-height:1">B♭</div><div style="margin-top:6px;font-size:20px;font-weight:700;color:#FFF2C4">Sétima</div></div></div><div style="margin-top:14px;font-size:22px;color:#132C4A;text-align:center">A <b>7ª</b> fica <b>2 casas (1 tom) abaixo da oitava</b> da fundamental.</div></div></div><div style="position:absolute;left:48px;right:48px;bottom:26px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #D8E2EC;padding-top:10px;font-size:14px;color:#3C5470"><span>© Projeto Fraterno Amor · Todos os direitos autorais reservados</span><span style="font-weight:700">3</span></div>
+</div></div></section>
+<section data-label="PDF pág 7" data-speaker-notes="" style="background:#FFFFFF;overflow:hidden;font-family:Calibri,Carlito,sans-serif"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;overflow:hidden"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;background:#FFFFFF;color:#132C4A;font-family:Calibri,Carlito,sans-serif">
+  <div style="position:absolute;left:0;right:0;top:0;height:58px;background:#FFFFFF;border-bottom:2px solid #1A3A5C;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding:0 48px"><div style="font-size:13px;font-weight:700;letter-spacing:3px;color:#9A6524">MOMENTO 1</div><div style="font-size:13px;font-weight:700;letter-spacing:3px;color:#9AA3AE">AULA 10 · ACORDES TÉTRADES</div></div><div style="position:absolute;left:48px;right:48px;top:96px"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:34px;font-weight:700;line-height:1.1;color:#132C4A">Montando a Tétrade</div><div style="margin-top:6px;font-size:20px;font-style:italic;color:#3C5470">Exercício — 4 notas</div><div aria-hidden="true" style="margin-top:12px;width:90px;height:4px;border-radius:2px;background:#C58C42"></div></div><div data-bp="4" style="position:absolute;left:48px;right:48px;top:196px;display:flex;flex-direction:column;gap:16px"><div style="display:flex;flex-direction:column;gap:12px"><div style="font-size:22px;line-height:1.5;color:#132C4A;">Escreva as notas nas caixinhas. Dica: a 7ª fica <b>2 casas abaixo da oitava</b> da fundamental.</div><div style="border-radius:14px;background:#E7EEF5;padding:10px 16px;box-sizing:border-box;font-size:20px;line-height:1.45;color:#132C4A"><b>Regra das letras:</b> pule uma letra (1–3–5–7) e ajuste ♯/♭: a terça de D é F♯, não G♭. C♯ = D♭, E♭ = D♯: mesmo som, nome pela letra do grau.</div><div style="display:flex;justify-content:space-between;margin-top:4px"><div style="flex:none;width:48px;height:50px;border-radius:10px;background:#FFFFFF;border:2px solid #1A3A5C;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:24px;font-weight:700;color:#132C4A">C</div><div style="flex:none;width:48px;height:50px;border-radius:10px;background:#FFFFFF;border:2px solid #1A3A5C;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:24px;font-weight:700;color:#132C4A">C♯</div><div style="flex:none;width:48px;height:50px;border-radius:10px;background:#FFFFFF;border:2px solid #1A3A5C;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:24px;font-weight:700;color:#132C4A">D</div><div style="flex:none;width:48px;height:50px;border-radius:10px;background:#FFFFFF;border:2px solid #1A3A5C;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:24px;font-weight:700;color:#132C4A">E♭</div><div style="flex:none;width:48px;height:50px;border-radius:10px;background:#FFFFFF;border:2px solid #1A3A5C;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:24px;font-weight:700;color:#132C4A">E</div><div style="flex:none;width:48px;height:50px;border-radius:10px;background:#FFFFFF;border:2px solid #1A3A5C;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:24px;font-weight:700;color:#132C4A">F</div><div style="flex:none;width:48px;height:50px;border-radius:10px;background:#FFFFFF;border:2px solid #1A3A5C;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:24px;font-weight:700;color:#132C4A">F♯</div><div style="flex:none;width:48px;height:50px;border-radius:10px;background:#FFFFFF;border:2px solid #1A3A5C;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:24px;font-weight:700;color:#132C4A">G</div><div style="flex:none;width:48px;height:50px;border-radius:10px;background:#FFFFFF;border:2px solid #1A3A5C;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:24px;font-weight:700;color:#132C4A">G♯</div><div style="flex:none;width:48px;height:50px;border-radius:10px;background:#FFFFFF;border:2px solid #1A3A5C;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:24px;font-weight:700;color:#132C4A">A</div><div style="flex:none;width:48px;height:50px;border-radius:10px;background:#FFFFFF;border:2px solid #1A3A5C;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:24px;font-weight:700;color:#132C4A">B♭</div><div style="flex:none;width:48px;height:50px;border-radius:10px;background:#FFFFFF;border:2px solid #1A3A5C;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:24px;font-weight:700;color:#132C4A">B</div></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><div style="border-radius:16px;background:#E7EEF5;padding:16px 14px 14px;display:flex;flex-direction:column;gap:12px"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:36px;font-weight:700;color:#132C4A;line-height:1">C7</div><div style="display:flex;justify-content:space-between"><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:64px;height:66px;border-radius:10px;background:#FFFFFF;border:2px solid #1A3A5C"></div><div style="font-size:16px;font-weight:700;color:#3C5470">Fund.</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:64px;height:66px;border-radius:10px;background:#FFFFFF;border:2px solid #1A3A5C"></div><div style="font-size:16px;font-weight:700;color:#3C5470">Terça</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:64px;height:66px;border-radius:10px;background:#FFFFFF;border:2px solid #1A3A5C"></div><div style="font-size:16px;font-weight:700;color:#3C5470">Quinta</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:64px;height:66px;border-radius:10px;background:#FFFFFF;border:2px solid #1A3A5C"></div><div style="font-size:16px;font-weight:700;color:#3C5470">Sétima</div></div></div></div><div style="border-radius:16px;background:#E7EEF5;padding:16px 14px 14px;display:flex;flex-direction:column;gap:12px"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:36px;font-weight:700;color:#132C4A;line-height:1">D7</div><div style="display:flex;justify-content:space-between"><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:64px;height:66px;border-radius:10px;background:#FFFFFF;border:2px solid #1A3A5C"></div><div style="font-size:16px;font-weight:700;color:#3C5470">Fund.</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:64px;height:66px;border-radius:10px;background:#FFFFFF;border:2px solid #1A3A5C"></div><div style="font-size:16px;font-weight:700;color:#3C5470">Terça</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:64px;height:66px;border-radius:10px;background:#FFFFFF;border:2px solid #1A3A5C"></div><div style="font-size:16px;font-weight:700;color:#3C5470">Quinta</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:64px;height:66px;border-radius:10px;background:#FFFFFF;border:2px solid #1A3A5C"></div><div style="font-size:16px;font-weight:700;color:#3C5470">Sétima</div></div></div></div><div style="border-radius:16px;background:#E7EEF5;padding:16px 14px 14px;display:flex;flex-direction:column;gap:12px"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:36px;font-weight:700;color:#132C4A;line-height:1">E7</div><div style="display:flex;justify-content:space-between"><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:64px;height:66px;border-radius:10px;background:#FFFFFF;border:2px solid #1A3A5C"></div><div style="font-size:16px;font-weight:700;color:#3C5470">Fund.</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:64px;height:66px;border-radius:10px;background:#FFFFFF;border:2px solid #1A3A5C"></div><div style="font-size:16px;font-weight:700;color:#3C5470">Terça</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:64px;height:66px;border-radius:10px;background:#FFFFFF;border:2px solid #1A3A5C"></div><div style="font-size:16px;font-weight:700;color:#3C5470">Quinta</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:64px;height:66px;border-radius:10px;background:#FFFFFF;border:2px solid #1A3A5C"></div><div style="font-size:16px;font-weight:700;color:#3C5470">Sétima</div></div></div></div><div style="border-radius:16px;background:#E7EEF5;padding:16px 14px 14px;display:flex;flex-direction:column;gap:12px"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:36px;font-weight:700;color:#132C4A;line-height:1">G7</div><div style="display:flex;justify-content:space-between"><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:64px;height:66px;border-radius:10px;background:#FFFFFF;border:2px solid #1A3A5C"></div><div style="font-size:16px;font-weight:700;color:#3C5470">Fund.</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:64px;height:66px;border-radius:10px;background:#FFFFFF;border:2px solid #1A3A5C"></div><div style="font-size:16px;font-weight:700;color:#3C5470">Terça</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:64px;height:66px;border-radius:10px;background:#FFFFFF;border:2px solid #1A3A5C"></div><div style="font-size:16px;font-weight:700;color:#3C5470">Quinta</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:64px;height:66px;border-radius:10px;background:#FFFFFF;border:2px solid #1A3A5C"></div><div style="font-size:16px;font-weight:700;color:#3C5470">Sétima</div></div></div></div><div style="border-radius:16px;background:#E7EEF5;padding:16px 14px 14px;display:flex;flex-direction:column;gap:12px"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:36px;font-weight:700;color:#132C4A;line-height:1">A7</div><div style="display:flex;justify-content:space-between"><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:64px;height:66px;border-radius:10px;background:#FFFFFF;border:2px solid #1A3A5C"></div><div style="font-size:16px;font-weight:700;color:#3C5470">Fund.</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:64px;height:66px;border-radius:10px;background:#FFFFFF;border:2px solid #1A3A5C"></div><div style="font-size:16px;font-weight:700;color:#3C5470">Terça</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:64px;height:66px;border-radius:10px;background:#FFFFFF;border:2px solid #1A3A5C"></div><div style="font-size:16px;font-weight:700;color:#3C5470">Quinta</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:64px;height:66px;border-radius:10px;background:#FFFFFF;border:2px solid #1A3A5C"></div><div style="font-size:16px;font-weight:700;color:#3C5470">Sétima</div></div></div></div><div style="border-radius:16px;background:#E7EEF5;padding:16px 14px 14px;display:flex;flex-direction:column;gap:12px"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:36px;font-weight:700;color:#132C4A;line-height:1">Am7</div><div style="display:flex;justify-content:space-between"><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:64px;height:66px;border-radius:10px;background:#FFFFFF;border:2px solid #1A3A5C"></div><div style="font-size:16px;font-weight:700;color:#3C5470">Fund.</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:64px;height:66px;border-radius:10px;background:#FFFFFF;border:2px solid #1A3A5C"></div><div style="font-size:16px;font-weight:700;color:#3C5470">Terça</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:64px;height:66px;border-radius:10px;background:#FFFFFF;border:2px solid #1A3A5C"></div><div style="font-size:16px;font-weight:700;color:#3C5470">Quinta</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:64px;height:66px;border-radius:10px;background:#FFFFFF;border:2px solid #1A3A5C"></div><div style="font-size:16px;font-weight:700;color:#3C5470">Sétima</div></div></div></div></div></div><div style="position:absolute;left:48px;right:48px;bottom:26px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #D8E2EC;padding-top:10px;font-size:14px;color:#3C5470"><span>© Projeto Fraterno Amor · Todos os direitos autorais reservados</span><span style="font-weight:700">4</span></div>
+</div></div></section>
+<section data-label="PDF pág 8" data-speaker-notes="" style="background:#FFFFFF;overflow:hidden;font-family:Calibri,Carlito,sans-serif"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;overflow:hidden"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;background:#FFFFFF;color:#132C4A;font-family:Calibri,Carlito,sans-serif">
+  <div style="position:absolute;left:0;right:0;top:0;height:58px;background:#FFFFFF;border-bottom:2px solid #1A3A5C;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding:0 48px"><div style="font-size:13px;font-weight:700;letter-spacing:3px;color:#9A6524">MOMENTO 2</div><div style="font-size:13px;font-weight:700;letter-spacing:3px;color:#9AA3AE">AULA 10 · ACORDES TÉTRADES</div></div><div style="position:absolute;left:48px;right:48px;top:96px"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:34px;font-weight:700;line-height:1.1;color:#132C4A">A 7ª na Música</div><div style="margin-top:6px;font-size:20px;font-style:italic;color:#3C5470">Tensão e resolução</div><div aria-hidden="true" style="margin-top:12px;width:90px;height:4px;border-radius:2px;background:#C58C42"></div></div><div data-bp="5" style="position:absolute;left:48px;right:48px;top:262px;display:flex;flex-direction:column;gap:34px"><div style="border-radius:16px;background:#E7EEF5;padding:16px 22px;box-sizing:border-box;font-size:22px;line-height:1.5;color:#132C4A;"><b style="font-family:Cambria,Caladea,Georgia,serif;font-size:26px">Nem toda sétima pede resolução</b><div style="margin-top:16px;font-size:22px;line-height:1.45;color:#132C4A">Quem soa “inquieto” é o <b>acorde com 7</b>: a terça maior e a sétima menor formam um <b>trítono</b>, e ele <b>pede para ir</b> a outro acorde. Esse caminho se chama <b>resolução</b>. Já o <b>m7</b> é estável e o <b>7M</b> é cor suave: nem toda sétima cria tensão. No samba, na MPB e no louvor o acorde com 7 costuma pedir resolução; no blues ele também aparece como cor estável.</div></div><div style="display:flex;gap:16px"><div style="border-radius:16px;background:#E7EEF5;padding:14px 12px;box-sizing:border-box;font-size:22px;line-height:1.5;color:#132C4A;flex:1;min-width:0"><div style="display:flex;align-items:center;gap:8px"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:24px;font-weight:700;color:#132C4A">G7 resolve em C</div><div style="margin-left:auto"><img src="assets/img/img05.png" alt="" aria-hidden="true" style="flex:none;display:block;width:50px;height:50px;object-fit:contain"></div></div><div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="G7" data-frets="320001" data-fingers="000000" data-base="1" data-scale="0.46" data-hl="000001" data-fixed="1" data-outline="1"></div></div><svg aria-hidden="true" width="29" height="17" viewBox="0 0 40 24" style="flex:none;display:block"><path d="M3 12 H34 M25 4 L35 12 L25 20" fill="none" stroke="#C58C42" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="C" data-frets="x32010" data-fingers="000000" data-base="1" data-scale="0.46" data-hl="000000" data-fixed="1" data-outline="1"></div></div></div><div style="margin-top:8px;font-size:19px;line-height:1.4;text-align:center">G7 é o <b>V7 de Dó</b>: o Si sobe para Dó e o Fá desce para Mi.</div></div><div style="border-radius:16px;background:#E7EEF5;padding:14px 12px;box-sizing:border-box;font-size:22px;line-height:1.5;color:#132C4A;flex:1;min-width:0"><div style="display:flex;align-items:center;gap:8px"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:24px;font-weight:700;color:#132C4A">E7 resolve em Am</div><div style="margin-left:auto"><img src="assets/img/img05.png" alt="" aria-hidden="true" style="flex:none;display:block;width:50px;height:50px;object-fit:contain"></div></div><div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="E7" data-frets="020100" data-fingers="000000" data-base="1" data-scale="0.46" data-hl="001000" data-fixed="1" data-outline="1"></div></div><svg aria-hidden="true" width="29" height="17" viewBox="0 0 40 24" style="flex:none;display:block"><path d="M3 12 H34 M25 4 L35 12 L25 20" fill="none" stroke="#C58C42" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="Am" data-frets="x02210" data-fingers="000000" data-base="1" data-scale="0.46" data-hl="000000" data-fixed="1" data-outline="1"></div></div></div><div style="margin-top:8px;font-size:19px;line-height:1.4;text-align:center">E7 é o <b>V7 de Lá menor</b>: o Sol♯ sobe para Lá e o Ré desce para Dó.</div></div></div><div style="border-radius:16px;background:#FFF2C4;padding:12px 22px;box-sizing:border-box;font-size:22px;line-height:1.5;color:#132C4A;"><div style="font-size:22px;line-height:1.5;color:#132C4A"><b>Sinta a diferença:</b> ouça G → C e depois G7 → C.<br>Qual “puxa” mais para o C?</div><div style="margin-top:12px;display:flex;align-items:center;gap:14px"><button type="button" class="pill-btn" data-seq="G,C" aria-label="Ouvir G resolve em C">G → C</button><button type="button" class="pill-btn" data-seq="G7,C" aria-label="Ouvir G7 resolve em C">G7 → C</button><input class="resposta-input" type="text" style="margin-left:8px" aria-label="Sua resposta: qual puxa mais para o C?" placeholder="Sua resposta…"></div></div></div><div style="position:absolute;left:48px;right:48px;bottom:26px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #D8E2EC;padding-top:10px;font-size:14px;color:#3C5470"><span>© Projeto Fraterno Amor · Todos os direitos autorais reservados</span><span style="font-weight:700">5</span></div>
+</div></div></section>
+<section data-label="PDF pág 9" data-speaker-notes="" style="background:#FFFFFF;overflow:hidden;font-family:Calibri,Carlito,sans-serif"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;overflow:hidden"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;background:#FFFFFF;color:#132C4A;font-family:Calibri,Carlito,sans-serif">
+  <div style="position:absolute;left:0;right:0;top:0;height:58px;background:#FFFFFF;border-bottom:2px solid #1A3A5C;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding:0 48px"><div style="font-size:13px;font-weight:700;letter-spacing:3px;color:#9A6524">MOMENTO 3</div><div style="font-size:13px;font-weight:700;letter-spacing:3px;color:#9AA3AE">AULA 10 · ACORDES TÉTRADES</div></div><div style="position:absolute;left:48px;right:48px;top:96px"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:34px;font-weight:700;line-height:1.1;color:#132C4A">Normal × com 7</div><div style="margin-top:6px;font-size:20px;font-style:italic;color:#3C5470">O que muda na mão</div><div aria-hidden="true" style="margin-top:12px;width:90px;height:4px;border-radius:2px;background:#C58C42"></div></div><div data-bp="6" style="position:absolute;left:48px;right:48px;top:192px;display:flex;flex-direction:column;gap:60px"><div style="display:flex;flex-direction:column;gap:8px"><div style="font-size:22px;line-height:1.5;color:#132C4A;">Só uma nota muda: <b>ela vira a 7ª</b>.</div><div style="display:flex;align-items:center;gap:14px"><div style="font-size:22px;color:#3C5470">× não toca · ○ corda solta · ● a 7ª</div><div style="margin-left:auto"><img src="assets/img/img05.png" alt="" aria-hidden="true" style="flex:none;display:block;width:66px;height:66px;object-fit:contain"></div></div></div><div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:18px;row-gap:46px"><div style="border-radius:16px;background:#E7EEF5;padding:14px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;box-sizing:border-box"><div style="display:flex;align-items:center;justify-content:center;gap:10px"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="C" data-frets="x32010" data-fingers="000000" data-base="1" data-scale="0.47" data-hl="000000" data-fixed="1" data-outline="1"></div></div><svg aria-hidden="true" width="29" height="17" viewBox="0 0 40 24" style="flex:none;display:block"><path d="M3 12 H34 M25 4 L35 12 L25 20" fill="none" stroke="#C58C42" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="C7" data-frets="x32310" data-fingers="000000" data-base="1" data-scale="0.47" data-hl="000100" data-fixed="1" data-outline="1"></div></div></div><div style="font-size:20px;line-height:1.4;color:#132C4A;text-align:center">Na 3ª corda, casa 3, o dedo 4 troca a quinta (Sol solto) pelo <b>B♭</b>: a quinta pode faltar.</div></div><div style="border-radius:16px;background:#E7EEF5;padding:14px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;box-sizing:border-box"><div style="display:flex;align-items:center;justify-content:center;gap:10px"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="E" data-frets="022100" data-fingers="000000" data-base="1" data-scale="0.47" data-hl="000000" data-fixed="1" data-outline="1"></div></div><svg aria-hidden="true" width="29" height="17" viewBox="0 0 40 24" style="flex:none;display:block"><path d="M3 12 H34 M25 4 L35 12 L25 20" fill="none" stroke="#C58C42" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="E7" data-frets="020100" data-fingers="000000" data-base="1" data-scale="0.47" data-hl="001000" data-fixed="1" data-outline="1"></div></div></div><div style="font-size:20px;line-height:1.4;color:#132C4A;text-align:center">Tire o dedo da 4ª corda: o Mi vira <b>Ré solto</b>.</div></div><div style="border-radius:16px;background:#E7EEF5;padding:14px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;box-sizing:border-box"><div style="display:flex;align-items:center;justify-content:center;gap:10px"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="A" data-frets="x02220" data-fingers="000000" data-base="1" data-scale="0.47" data-hl="000000" data-fixed="1" data-outline="1"></div></div><svg aria-hidden="true" width="29" height="17" viewBox="0 0 40 24" style="flex:none;display:block"><path d="M3 12 H34 M25 4 L35 12 L25 20" fill="none" stroke="#C58C42" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="A7" data-frets="x02020" data-fingers="000000" data-base="1" data-scale="0.47" data-hl="000100" data-fixed="1" data-outline="1"></div></div></div><div style="font-size:20px;line-height:1.4;color:#132C4A;text-align:center">Tire o dedo da 3ª corda: o Lá vira <b>Sol solto</b>.</div></div><div style="border-radius:16px;background:#E7EEF5;padding:14px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;box-sizing:border-box"><div style="display:flex;align-items:center;justify-content:center;gap:10px"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="D" data-frets="xx0232" data-fingers="000000" data-base="1" data-scale="0.47" data-hl="000000" data-fixed="1" data-outline="1"></div></div><svg aria-hidden="true" width="29" height="17" viewBox="0 0 40 24" style="flex:none;display:block"><path d="M3 12 H34 M25 4 L35 12 L25 20" fill="none" stroke="#C58C42" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="D7" data-frets="xx0212" data-fingers="000000" data-base="1" data-scale="0.47" data-hl="000010" data-fixed="1" data-outline="1"></div></div></div><div style="font-size:20px;line-height:1.4;color:#132C4A;text-align:center">Na 2ª corda, o Ré (casa 3) desce para <b>Dó</b> (casa 1).</div></div></div></div><div style="position:absolute;left:48px;right:48px;bottom:26px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #D8E2EC;padding-top:10px;font-size:14px;color:#3C5470"><span>© Projeto Fraterno Amor · Todos os direitos autorais reservados</span><span style="font-weight:700">6</span></div>
+</div></div></section>
+<section data-label="PDF pág 10" data-speaker-notes="" style="background:#FFFFFF;overflow:hidden;font-family:Calibri,Carlito,sans-serif"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;overflow:hidden"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;background:#FFFFFF;color:#132C4A;font-family:Calibri,Carlito,sans-serif">
+  <div style="position:absolute;left:0;right:0;top:0;height:58px;background:#FFFFFF;border-bottom:2px solid #1A3A5C;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding:0 48px"><div style="font-size:13px;font-weight:700;letter-spacing:3px;color:#9A6524">MOMENTO 3</div><div style="font-size:13px;font-weight:700;letter-spacing:3px;color:#9AA3AE">AULA 10 · ACORDES TÉTRADES</div></div><div style="position:absolute;left:48px;right:48px;top:96px"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:34px;font-weight:700;line-height:1.1;color:#132C4A">Como Fazer o Acorde com 7ª: o atalho</div><div style="margin-top:6px;font-size:20px;font-style:italic;color:#3C5470">Um atalho, com limites</div><div aria-hidden="true" style="margin-top:12px;width:90px;height:4px;border-radius:2px;background:#C58C42"></div></div><div data-bp="7" style="position:absolute;left:48px;right:48px;top:214px;display:flex;flex-direction:column;gap:36px"><div style="display:flex;flex-direction:column;gap:14px"><div style="font-size:22px;line-height:1.5;color:#132C4A;">Atalho válido em <b>alguns</b> abertos maiores: <b>E, A, D</b> e <b>G</b> (1ª corda); <b>C</b> só para 7M. Não vale no <b>C</b> para 7, nem em <b>F</b>/<b>B</b> (pestana); nos <b>menores</b> gera <b>m7</b>. Mantenha uma fundamental, de preferência no baixo.</div><div style="font-size:22px;font-weight:700;letter-spacing:3px;color:#9A6524">PASSO A PASSO</div><div style="display:flex;flex-direction:column;gap:14px"><div style="display:flex;align-items:center;gap:16px"><div style="flex:none;width:40px;height:40px;border-radius:50%;background:#1A3A5C;color:#FFFDF6;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:20px;font-weight:700">1</div><div style="font-size:22px;line-height:1.4;color:#132C4A">Monte o acorde normal (ex.: <b>A</b>)</div></div><div style="display:flex;align-items:center;gap:16px"><div style="flex:none;width:40px;height:40px;border-radius:50%;background:#1A3A5C;color:#FFFDF6;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:20px;font-weight:700">2</div><div style="font-size:22px;line-height:1.4;color:#132C4A">Ache a nota que dá nome ao acorde numa corda aguda (o <b>Lá</b> na 3ª corda)</div></div><div style="display:flex;align-items:center;gap:16px"><div style="flex:none;width:40px;height:40px;border-radius:50%;background:#1A3A5C;color:#FFFDF6;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:20px;font-weight:700">3</div><div style="font-size:22px;line-height:1.4;color:#132C4A">Desça essa nota <b>2 casas</b> (1 tom): ela vira a <b>7ª</b></div></div><div style="display:flex;align-items:center;gap:16px"><div style="flex:none;width:40px;height:40px;border-radius:50%;background:#1A3A5C;color:#FFFDF6;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:20px;font-weight:700">4</div><div style="font-size:22px;line-height:1.4;color:#132C4A">Caiu na casa 0? É só <b>tirar o dedo</b> e tocar a corda solta</div></div></div></div><div style="border-radius:16px;background:#E7EEF5;padding:16px 22px;box-sizing:border-box;font-size:22px;line-height:1.5;color:#132C4A;"><div style="display:flex;align-items:center;justify-content:center;gap:26px"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="A" data-frets="x02220" data-fingers="000000" data-base="1" data-scale="0.62" data-hl="000000" data-fixed="1" data-outline="1"></div></div><svg aria-hidden="true" width="46" height="27" viewBox="0 0 40 24" style="flex:none;display:block"><path d="M3 12 H34 M25 4 L35 12 L25 20" fill="none" stroke="#C58C42" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="A7" data-frets="x02020" data-fingers="000000" data-base="1" data-scale="0.62" data-hl="000100" data-fixed="1" data-outline="1"></div></div></div><div style="margin-top:12px;font-size:22px;line-height:1.45;color:#132C4A;text-align:center">A → A7: o Lá da 3ª corda (casa 2) desce 2 casas e vira <b>Sol solto</b>.</div></div><div style="border-radius:16px;background:#FFF2C4;padding:16px 22px;box-sizing:border-box;font-size:22px;line-height:1.5;color:#132C4A;"><b>Guarde:</b> desceu <b>2 casas</b> = 7ª. Desceu <b>1 casa</b> = 7M (próximo momento!)</div></div><div style="position:absolute;left:48px;right:48px;bottom:26px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #D8E2EC;padding-top:10px;font-size:14px;color:#3C5470"><span>© Projeto Fraterno Amor · Todos os direitos autorais reservados</span><span style="font-weight:700">7</span></div>
+</div></div></section>
+<section data-label="PDF pág 11" data-speaker-notes="" style="background:#FFFFFF;overflow:hidden;font-family:Calibri,Carlito,sans-serif"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;overflow:hidden"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;background:#FFFFFF;color:#132C4A;font-family:Calibri,Carlito,sans-serif">
+  <div style="position:absolute;left:0;right:0;top:0;height:58px;background:#FFFFFF;border-bottom:2px solid #1A3A5C;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding:0 48px"><div style="font-size:13px;font-weight:700;letter-spacing:3px;color:#9A6524">MOMENTO 3</div><div style="font-size:13px;font-weight:700;letter-spacing:3px;color:#9AA3AE">AULA 10 · ACORDES TÉTRADES</div></div><div style="position:absolute;left:48px;right:48px;top:96px"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:34px;font-weight:700;line-height:1.1;color:#132C4A">Todos os acordes com 7ª</div><div style="margin-top:6px;font-size:20px;font-style:italic;color:#3C5470">Do C7 ao B7</div><div aria-hidden="true" style="margin-top:12px;width:90px;height:4px;border-radius:2px;background:#C58C42"></div></div><div data-bp="8" style="position:absolute;left:48px;right:48px;top:214px;display:flex;flex-direction:column;gap:60px"><div style="display:flex;flex-direction:column;gap:16px"><div style="display:flex;align-items:center;gap:14px"><div style="font-size:22px;color:#3C5470">× não toca · ○ corda solta · ● a 7ª de cada acorde</div><div style="margin-left:auto"><img src="assets/img/img05.png" alt="" aria-hidden="true" style="flex:none;display:block;width:66px;height:66px;object-fit:contain"></div></div><div style="font-size:22px;font-weight:700;letter-spacing:3px;color:#9A6524">TODOS OS ACORDES COM 7ª</div><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:34px 10px"><div style="width:164px;display:flex;justify-content:center"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="C7" data-frets="x32310" data-fingers="000000" data-base="1" data-scale="0.50" data-hl="000100" data-fixed="1" data-outline="1"></div></div></div><div style="width:164px;display:flex;justify-content:center"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="D7" data-frets="xx0212" data-fingers="000000" data-base="1" data-scale="0.50" data-hl="000010" data-fixed="1" data-outline="1"></div></div></div><div style="width:164px;display:flex;justify-content:center"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="E7" data-frets="020100" data-fingers="000000" data-base="1" data-scale="0.50" data-hl="001000" data-fixed="1" data-outline="1"></div></div></div><div style="width:164px;display:flex;justify-content:center"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="F7" data-frets="131211" data-fingers="000000" data-base="1" data-scale="0.50" data-hl="001000" data-barre="1,0,5" data-fixed="1" data-outline="1"></div></div></div><div style="width:164px;display:flex;justify-content:center"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="G7" data-frets="320001" data-fingers="000000" data-base="1" data-scale="0.50" data-hl="000001" data-fixed="1" data-outline="1"></div></div></div><div style="width:164px;display:flex;justify-content:center"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="A7" data-frets="x02020" data-fingers="000000" data-base="1" data-scale="0.50" data-hl="000100" data-fixed="1" data-outline="1"></div></div></div><div style="width:164px;display:flex;justify-content:center"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="B7" data-frets="x21202" data-fingers="000000" data-base="1" data-scale="0.50" data-hl="000100" data-fixed="1" data-outline="1"></div></div></div></div></div><div style="border-radius:16px;background:#FFF2C4;padding:14px 20px;box-sizing:border-box;font-size:22px;line-height:1.5;color:#132C4A;font-size:20px;line-height:1.5">Todos são <b>abertos</b>, menos o <b>F7</b>, que usa pestana na casa 1. Em cada um, a 7ª fica <b>2 casas abaixo da oitava</b> da fundamental. Todas essas formas são <b>móveis</b>: andando pelo braço, a mesma forma vira outro acorde — a pestana faz o papel das cordas soltas.</div></div><div style="position:absolute;left:48px;right:48px;bottom:26px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #D8E2EC;padding-top:10px;font-size:14px;color:#3C5470"><span>© Projeto Fraterno Amor · Todos os direitos autorais reservados</span><span style="font-weight:700">8</span></div>
+</div></div></section>
+<section data-label="PDF pág 12" data-speaker-notes="" style="background:#FFFFFF;overflow:hidden;font-family:Calibri,Carlito,sans-serif"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;overflow:hidden"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;background:#FFFFFF;color:#132C4A;font-family:Calibri,Carlito,sans-serif">
+  <div style="position:absolute;left:0;right:0;top:0;height:58px;background:#FFFFFF;border-bottom:2px solid #1A3A5C;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding:0 48px"><div style="font-size:13px;font-weight:700;letter-spacing:3px;color:#9A6524">MOMENTO 3</div><div style="font-size:13px;font-weight:700;letter-spacing:3px;color:#9AA3AE">AULA 10 · ACORDES TÉTRADES</div></div><div style="position:absolute;left:48px;right:48px;top:96px"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:34px;font-weight:700;line-height:1.1;color:#132C4A">Todos os acordes menores com 7ª</div><div style="margin-top:6px;font-size:20px;font-style:italic;color:#3C5470">Do Am7 ao Gm7</div><div aria-hidden="true" style="margin-top:12px;width:90px;height:4px;border-radius:2px;background:#C58C42"></div></div><div data-bp="8" style="position:absolute;left:48px;right:48px;top:214px;display:flex;flex-direction:column;gap:60px"><div style="display:flex;flex-direction:column;gap:16px"><div style="display:flex;align-items:center;gap:14px"><div style="font-size:22px;color:#3C5470">× não toca · ○ corda solta · ● a 7ª de cada acorde</div><div style="margin-left:auto"><img src="assets/img/img05.png" alt="" aria-hidden="true" style="flex:none;display:block;width:66px;height:66px;object-fit:contain"></div></div><div style="font-size:22px;font-weight:700;letter-spacing:3px;color:#9A6524">TODOS OS ACORDES MENORES COM 7ª (m7)</div><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:20px 10px"><div style="width:164px;display:flex;justify-content:center"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="Am7" data-frets="x02010" data-fingers="000000" data-base="1" data-scale="0.54" data-hl="000100" data-fixed="1" data-outline="1"></div></div></div><div style="width:164px;display:flex;justify-content:center"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="Bm7" data-frets="x24232" data-fingers="000000" data-base="2" data-scale="0.54" data-hl="000100" data-barre="2,1,5" data-fixed="1" data-outline="1"></div></div></div><div style="width:164px;display:flex;justify-content:center"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="Cm7" data-frets="x35343" data-fingers="000000" data-base="3" data-scale="0.54" data-hl="000100" data-barre="3,1,5" data-fixed="1" data-outline="1"></div></div></div><div style="width:164px;display:flex;justify-content:center"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="Dm7" data-frets="xx0211" data-fingers="000000" data-base="1" data-scale="0.54" data-hl="000010" data-fixed="1" data-outline="1"></div></div></div><div style="width:164px;display:flex;justify-content:center"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="Em7" data-frets="020000" data-fingers="000000" data-base="1" data-scale="0.54" data-hl="001000" data-fixed="1" data-outline="1"></div></div></div><div style="width:164px;display:flex;justify-content:center"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="Fm7" data-frets="131111" data-fingers="000000" data-base="1" data-scale="0.54" data-hl="001000" data-barre="1,0,5" data-fixed="1" data-outline="1"></div></div></div><div style="width:164px;display:flex;justify-content:center"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="Gm7" data-frets="353333" data-fingers="000000" data-base="3" data-scale="0.54" data-hl="001000" data-barre="3,0,5" data-fixed="1" data-outline="1"></div></div></div></div></div><div style="border-radius:16px;background:#FFF2C4;padding:14px 20px;box-sizing:border-box;font-size:20px;line-height:1.5;color:#132C4A">A fórmula é <b>m7 = 1–♭3–5–♭7</b>: tríade menor com a 7ª menor. Os essenciais são <b>Am7, Dm7 e Em7</b>, abertos e sem pestana. <b>Bm7, Cm7, Fm7 e Gm7</b> usam pestana. De memória mesmo: desenhe Am7, Dm7 e Em7 na página de anotações e confira tocando. Repare: o Bm7 é o Am7 andando 2 casas, e o Fm7 é o Em7 andando 1 casa — mesma forma, outro acorde.</div></div></div><div style="position:absolute;left:48px;right:48px;bottom:26px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #D8E2EC;padding-top:10px;font-size:14px;color:#3C5470"><span>© Projeto Fraterno Amor · Todos os direitos autorais reservados</span><span style="font-weight:700">9</span></div>
+</div></div></section>
+<section data-label="PDF pág 13" data-speaker-notes="" style="background:#FFFFFF;overflow:hidden;font-family:Calibri,Carlito,sans-serif"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;overflow:hidden"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;background:#FFFFFF;color:#132C4A;font-family:Calibri,Carlito,sans-serif">
+  <div style="position:absolute;left:0;right:0;top:0;height:58px;background:#FFFFFF;border-bottom:2px solid #1A3A5C;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding:0 48px"><div style="font-size:13px;font-weight:700;letter-spacing:3px;color:#9A6524">EXERCÍCIO · BIBLIOTECA</div><div style="font-size:13px;font-weight:700;letter-spacing:3px;color:#9AA3AE">AULA 10 · ACORDES TÉTRADES</div></div><div style="position:absolute;left:48px;right:48px;top:96px"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:34px;font-weight:700;line-height:1.1;color:#132C4A">Desenhe os acordes com 7ª</div><div style="margin-top:6px;font-size:20px;font-style:italic;color:#3C5470">Sem olhar a página anterior: monte cada um no braço e na grade</div><div aria-hidden="true" style="margin-top:12px;width:90px;height:4px;border-radius:2px;background:#C58C42"></div></div><div data-bp="9" style="position:absolute;left:48px;right:48px;top:264px;display:flex;flex-direction:column;gap:30px"><div style="font-size:22px;line-height:1.5;color:#132C4A">Desenhe cada acorde na grade. Marque <b>×</b> nas cordas que não tocam e <b>○</b> nas soltas.</div><div style="margin-top:20px;display:flex;flex-wrap:wrap;justify-content:center;gap:44px 12px"><div class="dgm" data-chord="A7" data-frets="xxxxxx" data-fingers="000000" data-base="1" data-scale="0.6" data-hl="000000" data-outline="1" role="group" aria-label="Monte o acorde A7 tocando nas casas da grade"></div><div class="dgm" data-chord="G7" data-frets="xxxxxx" data-fingers="000000" data-base="1" data-scale="0.6" data-hl="000000" data-outline="1" role="group" aria-label="Monte o acorde G7 tocando nas casas da grade"></div><div class="dgm" data-chord="B7" data-frets="xxxxxx" data-fingers="000000" data-base="1" data-scale="0.6" data-hl="000000" data-outline="1" role="group" aria-label="Monte o acorde B7 tocando nas casas da grade"></div><div class="dgm" data-chord="D7" data-frets="xxxxxx" data-fingers="000000" data-base="1" data-scale="0.6" data-hl="000000" data-outline="1" role="group" aria-label="Monte o acorde D7 tocando nas casas da grade"></div><div class="dgm" data-chord="E7" data-frets="xxxxxx" data-fingers="000000" data-base="1" data-scale="0.6" data-hl="000000" data-outline="1" role="group" aria-label="Monte o acorde E7 tocando nas casas da grade"></div><div class="dgm" data-chord="C7" data-frets="xxxxxx" data-fingers="000000" data-base="1" data-scale="0.6" data-hl="000000" data-outline="1" role="group" aria-label="Monte o acorde C7 tocando nas casas da grade"></div><div class="dgm" data-chord="F7" data-frets="xxxxxx" data-fingers="000000" data-base="1" data-scale="0.6" data-hl="000000" data-outline="1" role="group" aria-label="Monte o acorde F7 tocando nas casas da grade"></div></div></div><div style="position:absolute;left:48px;right:48px;bottom:26px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #D8E2EC;padding-top:10px;font-size:14px;color:#3C5470"><span>© Projeto Fraterno Amor · Todos os direitos autorais reservados</span><span style="font-weight:700">10</span></div>
+</div></div></section>
+<section data-label="PDF pág 14" data-speaker-notes="" style="background:#FFFFFF;overflow:hidden;font-family:Calibri,Carlito,sans-serif"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;overflow:hidden"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;background:#FFFFFF;color:#132C4A;font-family:Calibri,Carlito,sans-serif">
+  <div style="position:absolute;left:0;right:0;top:0;height:58px;background:#FFFFFF;border-bottom:2px solid #1A3A5C;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding:0 48px"><div style="font-size:13px;font-weight:700;letter-spacing:3px;color:#9A6524">MOMENTO 4</div><div style="font-size:13px;font-weight:700;letter-spacing:3px;color:#9AA3AE">AULA 10 · ACORDES TÉTRADES</div></div><div style="position:absolute;left:48px;right:48px;top:96px"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:34px;font-weight:700;line-height:1.1;color:#132C4A">Diferença 7 × 7M</div><div style="margin-top:6px;font-size:20px;font-style:italic;color:#3C5470">Meio tom que muda tudo</div><div aria-hidden="true" style="margin-top:12px;width:90px;height:4px;border-radius:2px;background:#C58C42"></div></div><div data-bp="10" style="position:absolute;left:48px;right:48px;top:250px;display:flex;flex-direction:column;gap:60px"><div style="border-radius:16px;background:#FFF2C4;padding:16px 22px;box-sizing:border-box;font-size:22px;line-height:1.5;color:#132C4A;"><div style="display:flex;align-items:center;gap:14px;margin-bottom:6px"><div style="border:1.5px solid #C58C42;border-radius:999px;color:#9A6524;padding:3px 14px;font-size:15px;font-weight:700;letter-spacing:2px">CURIOSIDADE</div><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:24px;font-weight:700;color:#132C4A">Por que “sétima maior”?</div></div><div style="font-size:20px;line-height:1.5;color:#132C4A">O nome vem da <b>escala</b>: em Dó maior (C D E F G A <b>B</b>), a 7ª nota é o Si. O intervalo Dó→Si tem <b>11 semitons</b>; Dó→Si♭ tem 10, um a menos. Por isso uma é <b>maior</b> e a outra é <b>menor</b> — o nome fala do tamanho do intervalo, não do acorde.</div></div><div style="display:flex;flex-direction:column;gap:12px"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:26px;font-weight:700;color:#132C4A">7 ou 7M? Só meio tom de diferença</div><div style="font-size:22px;line-height:1.5;color:#132C4A;">Os dois têm a mesma tríade (C, E, G). Muda apenas a 7ª:</div><div style="display:flex;gap:4px"><div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px"><div style="width:100%;height:64px;box-sizing:border-box;border-radius:9px;background:#E7EEF5;border:2px solid #1A3A5C;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:20px;font-weight:700;color:#132C4A">C</div><div style="height:22px;font-size:16px;font-weight:700;color:#3C5470">Fund.</div></div><div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px"><div style="width:100%;height:64px;box-sizing:border-box;border-radius:9px;background:#FFFFFF;border:1.5px solid #A9C1DC;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:20px;font-weight:700;color:#132C4A">C♯</div><div style="height:22px;font-size:16px;font-weight:700;color:#3C5470"></div></div><div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px"><div style="width:100%;height:64px;box-sizing:border-box;border-radius:9px;background:#FFFFFF;border:1.5px solid #A9C1DC;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:20px;font-weight:700;color:#132C4A">D</div><div style="height:22px;font-size:16px;font-weight:700;color:#3C5470"></div></div><div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px"><div style="width:100%;height:64px;box-sizing:border-box;border-radius:9px;background:#FFFFFF;border:1.5px solid #A9C1DC;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:20px;font-weight:700;color:#132C4A">E♭</div><div style="height:22px;font-size:16px;font-weight:700;color:#3C5470"></div></div><div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px"><div style="width:100%;height:64px;box-sizing:border-box;border-radius:9px;background:#E7EEF5;border:2px solid #1A3A5C;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:20px;font-weight:700;color:#132C4A">E</div><div style="height:22px;font-size:16px;font-weight:700;color:#3C5470">3ª</div></div><div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px"><div style="width:100%;height:64px;box-sizing:border-box;border-radius:9px;background:#FFFFFF;border:1.5px solid #A9C1DC;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:20px;font-weight:700;color:#132C4A">F</div><div style="height:22px;font-size:16px;font-weight:700;color:#3C5470"></div></div><div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px"><div style="width:100%;height:64px;box-sizing:border-box;border-radius:9px;background:#FFFFFF;border:1.5px solid #A9C1DC;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:20px;font-weight:700;color:#132C4A">F♯</div><div style="height:22px;font-size:16px;font-weight:700;color:#3C5470"></div></div><div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px"><div style="width:100%;height:64px;box-sizing:border-box;border-radius:9px;background:#E7EEF5;border:2px solid #1A3A5C;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:20px;font-weight:700;color:#132C4A">G</div><div style="height:22px;font-size:16px;font-weight:700;color:#3C5470">5ª</div></div><div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px"><div style="width:100%;height:64px;box-sizing:border-box;border-radius:9px;background:#FFFFFF;border:1.5px solid #A9C1DC;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:20px;font-weight:700;color:#132C4A">A♭</div><div style="height:22px;font-size:16px;font-weight:700;color:#3C5470"></div></div><div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px"><div style="width:100%;height:64px;box-sizing:border-box;border-radius:9px;background:#FFFFFF;border:1.5px solid #A9C1DC;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:20px;font-weight:700;color:#132C4A">A</div><div style="height:22px;font-size:16px;font-weight:700;color:#3C5470"></div></div><div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px"><div style="width:100%;height:64px;box-sizing:border-box;border-radius:9px;background:#FFF2C4;border:2.5px solid #C58C42;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:20px;font-weight:700;color:#132C4A">B♭</div><div style="height:22px;font-size:16px;font-weight:700;color:#9A6524">7</div></div><div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px"><div style="width:100%;height:64px;box-sizing:border-box;border-radius:9px;background:#FFF2C4;border:2.5px solid #C58C42;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:20px;font-weight:700;color:#132C4A">B</div><div style="height:22px;font-size:16px;font-weight:700;color:#9A6524">7M</div></div><div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px"><div style="width:100%;height:64px;box-sizing:border-box;border-radius:9px;background:#E7EEF5;border:2px solid #1A3A5C;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:20px;font-weight:700;color:#132C4A">C</div><div style="height:22px;font-size:16px;font-weight:700;color:#3C5470">8ª</div></div></div></div><div style="display:flex;gap:16px"><div style="flex:1;border-radius:16px;background:#E7EEF5;padding:18px 18px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box"><div style="display:flex;align-items:center"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:34px;font-weight:700;color:#132C4A">C7</div><div style="margin-left:auto"><img src="assets/img/img05.png" alt="" aria-hidden="true" style="flex:none;display:block;width:48px;height:48px;object-fit:contain"></div></div><div style="display:flex;gap:10px;align-items:flex-start;font-size:20px;line-height:1.4;color:#132C4A"><div aria-hidden="true" style="flex:none;width:9px;height:9px;border-radius:50%;background:#C58C42;margin-top:9px"></div><div>Sétima <b>menor</b>: C – E – G – <b>B♭</b></div></div><div style="display:flex;gap:10px;align-items:flex-start;font-size:20px;line-height:1.4;color:#132C4A"><div aria-hidden="true" style="flex:none;width:9px;height:9px;border-radius:50%;background:#C58C42;margin-top:9px"></div><div><b>2 casas</b> abaixo da oitava da fundamental</div></div><div style="display:flex;gap:10px;align-items:flex-start;font-size:20px;line-height:1.4;color:#132C4A"><div aria-hidden="true" style="flex:none;width:9px;height:9px;border-radius:50%;background:#C58C42;margin-top:9px"></div><div>Soa <b>tenso</b>, pede resolução</div></div><div style="display:flex;gap:10px;align-items:flex-start;font-size:20px;line-height:1.4;color:#132C4A"><div aria-hidden="true" style="flex:none;width:9px;height:9px;border-radius:50%;background:#C58C42;margin-top:9px"></div><div>Escrita: <b>C7</b></div></div></div><div style="flex:1;border-radius:16px;background:#E7EEF5;padding:18px 18px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box"><div style="display:flex;align-items:center"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:34px;font-weight:700;color:#132C4A">C7M</div><div style="margin-left:auto"><img src="assets/img/img05.png" alt="" aria-hidden="true" style="flex:none;display:block;width:48px;height:48px;object-fit:contain"></div></div><div style="display:flex;gap:10px;align-items:flex-start;font-size:20px;line-height:1.4;color:#132C4A"><div aria-hidden="true" style="flex:none;width:9px;height:9px;border-radius:50%;background:#C58C42;margin-top:9px"></div><div>Sétima <b>maior</b>: C – E – G – <b>B</b></div></div><div style="display:flex;gap:10px;align-items:flex-start;font-size:20px;line-height:1.4;color:#132C4A"><div aria-hidden="true" style="flex:none;width:9px;height:9px;border-radius:50%;background:#C58C42;margin-top:9px"></div><div><b>1 casa</b> abaixo da oitava da fundamental</div></div><div style="display:flex;gap:10px;align-items:flex-start;font-size:20px;line-height:1.4;color:#132C4A"><div aria-hidden="true" style="flex:none;width:9px;height:9px;border-radius:50%;background:#C58C42;margin-top:9px"></div><div>Soa <b>suave</b>, “sonhador”</div></div><div style="display:flex;gap:10px;align-items:flex-start;font-size:20px;line-height:1.4;color:#132C4A"><div aria-hidden="true" style="flex:none;width:9px;height:9px;border-radius:50%;background:#C58C42;margin-top:9px"></div><div>Escrita: <b>C7M</b> (fora daqui, também Cmaj7 ou CΔ)</div></div></div></div></div><div style="position:absolute;left:48px;right:48px;bottom:26px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #D8E2EC;padding-top:10px;font-size:14px;color:#3C5470"><span>© Projeto Fraterno Amor · Todos os direitos autorais reservados</span><span style="font-weight:700">11</span></div>
+</div></div></section>
+<section data-label="PDF pág 15" data-speaker-notes="" style="background:#FFFFFF;overflow:hidden;font-family:Calibri,Carlito,sans-serif"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;overflow:hidden"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;background:#FFFFFF;color:#132C4A;font-family:Calibri,Carlito,sans-serif">
+  <div style="position:absolute;left:0;right:0;top:0;height:58px;background:#FFFFFF;border-bottom:2px solid #1A3A5C;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding:0 48px"><div style="font-size:13px;font-weight:700;letter-spacing:3px;color:#9A6524">MOMENTO 4</div><div style="font-size:13px;font-weight:700;letter-spacing:3px;color:#9AA3AE">AULA 10 · ACORDES TÉTRADES</div></div><div style="position:absolute;left:48px;right:48px;top:96px"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:34px;font-weight:700;line-height:1.1;color:#132C4A">Distância entre as Notas</div><div style="margin-top:6px;font-size:20px;font-style:italic;color:#3C5470">Da quinta até a sétima: 3 ou 4 casas</div><div aria-hidden="true" style="margin-top:12px;width:90px;height:4px;border-radius:2px;background:#C58C42"></div></div><div data-bp="11" style="position:absolute;left:48px;right:48px;top:214px;display:flex;flex-direction:column;gap:60px"><div style="display:flex;flex-direction:column;gap:10px"><div style="font-size:22px;line-height:1.5;color:#132C4A;">Contando de uma nota até a próxima do acorde (1 casa = meio tom = 1 semitom):</div><div style="font-size:22px;font-weight:700;letter-spacing:3px;color:#9A6524">7 × 7M — DA QUINTA ATÉ A SÉTIMA</div></div><div style="border-radius:16px;background:#E7EEF5;padding:26px 20px;box-sizing:border-box;font-size:22px;line-height:1.5;color:#132C4A;"><div style="display:flex;flex-direction:column;gap:10px"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:32px;font-weight:700;color:#132C4A">C7</div><div style="display:flex;align-items:center;gap:0"><div style="flex:none;width:80px;border-radius:12px;background:#FFFFFF;border:2px solid #1A3A5C;text-align:center;padding:8px 0"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:32px;font-weight:700;color:#132C4A;line-height:1">C</div><div style="margin-top:4px;font-size:16px;font-weight:700;color:#3C5470">Fund.</div></div><div style="flex:1;min-width:0;text-align:center;border-bottom:3px solid #C58C42;padding-bottom:6px;margin:0 4px"><div style="font-size:17px;font-weight:700;color:#132C4A;line-height:1.25">4 casas</div><div style="font-size:15px;color:#3C5470;line-height:1.25">2 tons</div></div><div style="flex:none;width:80px;border-radius:12px;background:#FFFFFF;border:2px solid #1A3A5C;text-align:center;padding:8px 0"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:32px;font-weight:700;color:#132C4A;line-height:1">E</div><div style="margin-top:4px;font-size:16px;font-weight:700;color:#3C5470">3ª M</div></div><div style="flex:1;min-width:0;text-align:center;border-bottom:3px solid #C58C42;padding-bottom:6px;margin:0 4px"><div style="font-size:17px;font-weight:700;color:#132C4A;line-height:1.25">3 casas</div><div style="font-size:15px;color:#3C5470;line-height:1.25">1 tom e meio</div></div><div style="flex:none;width:80px;border-radius:12px;background:#FFFFFF;border:2px solid #1A3A5C;text-align:center;padding:8px 0"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:32px;font-weight:700;color:#132C4A;line-height:1">G</div><div style="margin-top:4px;font-size:16px;font-weight:700;color:#3C5470">5ª</div></div><div style="flex:1;min-width:0;text-align:center;border-bottom:3px solid #C58C42;padding-bottom:6px;margin:0 4px"><div style="font-size:17px;font-weight:700;color:#132C4A;line-height:1.25">3 casas</div><div style="font-size:15px;color:#3C5470;line-height:1.25">1 tom e meio</div></div><div style="flex:none;width:80px;border-radius:12px;background:#FFFFFF;border:2px solid #C58C42;text-align:center;padding:8px 0"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:32px;font-weight:700;color:#132C4A;line-height:1">B♭</div><div style="margin-top:4px;font-size:16px;font-weight:700;color:#3C5470">7</div></div></div></div></div><div style="border-radius:16px;background:#E7EEF5;padding:26px 20px;box-sizing:border-box;font-size:22px;line-height:1.5;color:#132C4A;"><div style="display:flex;flex-direction:column;gap:10px"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:32px;font-weight:700;color:#132C4A">C7M</div><div style="display:flex;align-items:center;gap:0"><div style="flex:none;width:80px;border-radius:12px;background:#FFFFFF;border:2px solid #1A3A5C;text-align:center;padding:8px 0"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:32px;font-weight:700;color:#132C4A;line-height:1">C</div><div style="margin-top:4px;font-size:16px;font-weight:700;color:#3C5470">Fund.</div></div><div style="flex:1;min-width:0;text-align:center;border-bottom:3px solid #C58C42;padding-bottom:6px;margin:0 4px"><div style="font-size:17px;font-weight:700;color:#132C4A;line-height:1.25">4 casas</div><div style="font-size:15px;color:#3C5470;line-height:1.25">2 tons</div></div><div style="flex:none;width:80px;border-radius:12px;background:#FFFFFF;border:2px solid #1A3A5C;text-align:center;padding:8px 0"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:32px;font-weight:700;color:#132C4A;line-height:1">E</div><div style="margin-top:4px;font-size:16px;font-weight:700;color:#3C5470">3ª M</div></div><div style="flex:1;min-width:0;text-align:center;border-bottom:3px solid #C58C42;padding-bottom:6px;margin:0 4px"><div style="font-size:17px;font-weight:700;color:#132C4A;line-height:1.25">3 casas</div><div style="font-size:15px;color:#3C5470;line-height:1.25">1 tom e meio</div></div><div style="flex:none;width:80px;border-radius:12px;background:#FFFFFF;border:2px solid #1A3A5C;text-align:center;padding:8px 0"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:32px;font-weight:700;color:#132C4A;line-height:1">G</div><div style="margin-top:4px;font-size:16px;font-weight:700;color:#3C5470">5ª</div></div><div style="flex:1;min-width:0;text-align:center;border-bottom:3px solid #C58C42;padding-bottom:6px;margin:0 4px"><div style="font-size:17px;font-weight:700;color:#132C4A;line-height:1.25">4 casas</div><div style="font-size:15px;color:#3C5470;line-height:1.25">2 tons</div></div><div style="flex:none;width:80px;border-radius:12px;background:#FFFFFF;border:2px solid #C58C42;text-align:center;padding:8px 0"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:32px;font-weight:700;color:#132C4A;line-height:1">B</div><div style="margin-top:4px;font-size:16px;font-weight:700;color:#3C5470">7M</div></div></div></div></div><div style="border-radius:16px;background:#FFF2C4;padding:16px 22px;box-sizing:border-box;font-size:22px;line-height:1.5;color:#132C4A;"><b>5ª → 7</b> = 3 casas (1 tom e meio) · <b>5ª → 7M</b> = 4 casas (2 tons). No m7 muda a ordem: Am7 = A–C (3) · C–E (4) · E–G (3).<br>Depois da 7 faltam <b>2 casas</b> até a oitava; depois da 7M, só <b>1</b>.</div></div><div style="position:absolute;left:48px;right:48px;bottom:26px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #D8E2EC;padding-top:10px;font-size:14px;color:#3C5470"><span>© Projeto Fraterno Amor · Todos os direitos autorais reservados</span><span style="font-weight:700">12</span></div>
+</div></div></section>
+<section data-label="PDF pág 16" data-speaker-notes="" style="background:#FFFFFF;overflow:hidden;font-family:Calibri,Carlito,sans-serif"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;overflow:hidden"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;background:#FFFFFF;color:#132C4A;font-family:Calibri,Carlito,sans-serif">
+  <div style="position:absolute;left:0;right:0;top:0;height:58px;background:#FFFFFF;border-bottom:2px solid #1A3A5C;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding:0 48px"><div style="font-size:13px;font-weight:700;letter-spacing:3px;color:#9A6524">MOMENTO 4</div><div style="font-size:13px;font-weight:700;letter-spacing:3px;color:#9AA3AE">AULA 10 · ACORDES TÉTRADES</div></div><div style="position:absolute;left:48px;right:48px;top:96px"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:34px;font-weight:700;line-height:1.1;color:#132C4A">Ouça e Identifique</div><div style="margin-top:6px;font-size:20px;font-style:italic;color:#3C5470">Treino de ouvido: 7, 7M ou m7?</div><div aria-hidden="true" style="margin-top:12px;width:90px;height:4px;border-radius:2px;background:#C58C42"></div></div><div data-bp="12" style="position:absolute;left:48px;right:48px;top:214px;display:flex;flex-direction:column;gap:34px"><div style="font-size:22px;line-height:1.5;color:#132C4A;">A professora toca <b>pares com a mesma fundamental</b> (ex.: C7 × C7M × Cm7), primeiro <b>arpejado</b>, depois <b>em bloco</b>. Cante a sétima junto e toque para marcar o tipo.</div><div style="border-radius:16px;background:#FFF2C4;padding:18px 22px;box-sizing:border-box;font-size:22px;line-height:1.5;color:#132C4A;"><div style="font-size:22px;line-height:1.5;color:#132C4A"><b>Dica de ouvido:</b> o <b>7</b> soa tenso e pede resolução; o <b>7M</b> soa suave, “sonhador”; o <b>m7</b> soa menor e estável, sem pedir para ir a lugar nenhum.</div></div><div style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;background:#E7EEF5"><div style="flex:none;width:46px;height:46px;border-radius:50%;background:#1A3A5C;color:#FFFDF6;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:22px;font-weight:700">1</div><img src="assets/img/img05.png" alt="" aria-hidden="true" style="flex:none;display:block;width:54px;height:54px;object-fit:contain"><div style="flex:1;display:flex;gap:10px"><button type="button" class="ouvido-opcao" aria-pressed="false"><span class="circulo" aria-hidden="true"></span>7</button><button type="button" class="ouvido-opcao" aria-pressed="false"><span class="circulo" aria-hidden="true"></span>7M</button><button type="button" class="ouvido-opcao" aria-pressed="false"><span class="circulo" aria-hidden="true"></span>m7</button></div></div><div style="display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;background:#FFFFFF"><div style="flex:none;width:46px;height:46px;border-radius:50%;background:#1A3A5C;color:#FFFDF6;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:22px;font-weight:700">2</div><img src="assets/img/img05.png" alt="" aria-hidden="true" style="flex:none;display:block;width:54px;height:54px;object-fit:contain"><div style="flex:1;display:flex;gap:10px"><button type="button" class="ouvido-opcao" aria-pressed="false"><span class="circulo" aria-hidden="true"></span>7</button><button type="button" class="ouvido-opcao" aria-pressed="false"><span class="circulo" aria-hidden="true"></span>7M</button><button type="button" class="ouvido-opcao" aria-pressed="false"><span class="circulo" aria-hidden="true"></span>m7</button></div></div><div style="display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;background:#E7EEF5"><div style="flex:none;width:46px;height:46px;border-radius:50%;background:#1A3A5C;color:#FFFDF6;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:22px;font-weight:700">3</div><img src="assets/img/img05.png" alt="" aria-hidden="true" style="flex:none;display:block;width:54px;height:54px;object-fit:contain"><div style="flex:1;display:flex;gap:10px"><button type="button" class="ouvido-opcao" aria-pressed="false"><span class="circulo" aria-hidden="true"></span>7</button><button type="button" class="ouvido-opcao" aria-pressed="false"><span class="circulo" aria-hidden="true"></span>7M</button><button type="button" class="ouvido-opcao" aria-pressed="false"><span class="circulo" aria-hidden="true"></span>m7</button></div></div><div style="display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;background:#FFFFFF"><div style="flex:none;width:46px;height:46px;border-radius:50%;background:#1A3A5C;color:#FFFDF6;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:22px;font-weight:700">4</div><img src="assets/img/img05.png" alt="" aria-hidden="true" style="flex:none;display:block;width:54px;height:54px;object-fit:contain"><div style="flex:1;display:flex;gap:10px"><button type="button" class="ouvido-opcao" aria-pressed="false"><span class="circulo" aria-hidden="true"></span>7</button><button type="button" class="ouvido-opcao" aria-pressed="false"><span class="circulo" aria-hidden="true"></span>7M</button><button type="button" class="ouvido-opcao" aria-pressed="false"><span class="circulo" aria-hidden="true"></span>m7</button></div></div><div style="display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;background:#E7EEF5"><div style="flex:none;width:46px;height:46px;border-radius:50%;background:#1A3A5C;color:#FFFDF6;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:22px;font-weight:700">5</div><img src="assets/img/img05.png" alt="" aria-hidden="true" style="flex:none;display:block;width:54px;height:54px;object-fit:contain"><div style="flex:1;display:flex;gap:10px"><button type="button" class="ouvido-opcao" aria-pressed="false"><span class="circulo" aria-hidden="true"></span>7</button><button type="button" class="ouvido-opcao" aria-pressed="false"><span class="circulo" aria-hidden="true"></span>7M</button><button type="button" class="ouvido-opcao" aria-pressed="false"><span class="circulo" aria-hidden="true"></span>m7</button></div></div><div style="display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;background:#FFFFFF"><div style="flex:none;width:46px;height:46px;border-radius:50%;background:#1A3A5C;color:#FFFDF6;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:22px;font-weight:700">6</div><img src="assets/img/img05.png" alt="" aria-hidden="true" style="flex:none;display:block;width:54px;height:54px;object-fit:contain"><div style="flex:1;display:flex;gap:10px"><button type="button" class="ouvido-opcao" aria-pressed="false"><span class="circulo" aria-hidden="true"></span>7</button><button type="button" class="ouvido-opcao" aria-pressed="false"><span class="circulo" aria-hidden="true"></span>7M</button><button type="button" class="ouvido-opcao" aria-pressed="false"><span class="circulo" aria-hidden="true"></span>m7</button></div></div></div><div style="display:flex;justify-content:flex-end;margin-top:-30px"><button type="button" id="limpar-ouvido" style="padding:7px 16px;border:1.5px solid #A9C1DC;border-radius:999px;background:transparent;cursor:pointer;font-family:Calibri,Carlito,sans-serif;font-size:17px;font-weight:700;color:#3C5470">Limpar respostas</button></div></div><div style="position:absolute;left:48px;right:48px;bottom:26px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #D8E2EC;padding-top:10px;font-size:14px;color:#3C5470"><span>© Projeto Fraterno Amor · Todos os direitos autorais reservados</span><span style="font-weight:700">13</span></div>
+</div></div></section>
+<section data-label="PDF pág 17" data-speaker-notes="" style="background:#FFFFFF;overflow:hidden;font-family:Calibri,Carlito,sans-serif"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;overflow:hidden"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;background:#FFFFFF;color:#132C4A;font-family:Calibri,Carlito,sans-serif">
+  <div style="position:absolute;left:0;right:0;top:0;height:58px;background:#FFFFFF;border-bottom:2px solid #1A3A5C;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding:0 48px"><div style="font-size:13px;font-weight:700;letter-spacing:3px;color:#9A6524">MOMENTO 5</div><div style="font-size:13px;font-weight:700;letter-spacing:3px;color:#9AA3AE">AULA 10 · ACORDES TÉTRADES</div></div><div style="position:absolute;left:48px;right:48px;top:96px"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:34px;font-weight:700;line-height:1.1;color:#132C4A">Normal × com 7M</div><div style="margin-top:6px;font-size:20px;font-style:italic;color:#3C5470">Desça só 1 casa</div><div aria-hidden="true" style="margin-top:12px;width:90px;height:4px;border-radius:2px;background:#C58C42"></div></div><div data-bp="13" style="position:absolute;left:48px;right:48px;top:214px;display:flex;flex-direction:column;gap:60px"><div style="display:flex;flex-direction:column;gap:8px"><div style="font-size:22px;line-height:1.5;color:#132C4A;">A fundamental desce <b>1 casa</b>.</div><div style="display:flex;align-items:center;gap:14px"><div style="font-size:22px;color:#3C5470">× não toca · ○ corda solta · ● a 7M</div><div style="margin-left:auto"><img src="assets/img/img05.png" alt="" aria-hidden="true" style="flex:none;display:block;width:66px;height:66px;object-fit:contain"></div></div></div><div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px"><div style="border-radius:16px;background:#E7EEF5;padding:14px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;box-sizing:border-box"><div style="display:flex;align-items:center;justify-content:center;gap:10px"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="C" data-frets="x32010" data-fingers="000000" data-base="1" data-scale="0.47" data-hl="000000" data-fixed="1" data-outline="1"></div></div><svg aria-hidden="true" width="29" height="17" viewBox="0 0 40 24" style="flex:none;display:block"><path d="M3 12 H34 M25 4 L35 12 L25 20" fill="none" stroke="#C58C42" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="C7M" data-frets="x32000" data-fingers="000000" data-base="1" data-scale="0.47" data-hl="000010" data-fixed="1" data-outline="1"></div></div></div><div style="font-size:20px;line-height:1.4;color:#132C4A;text-align:center">Tire o dedo 1 da 2ª corda: o Dó vira <b>Si solto</b>.</div></div><div style="border-radius:16px;background:#E7EEF5;padding:14px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;box-sizing:border-box"><div style="display:flex;align-items:center;justify-content:center;gap:10px"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="A" data-frets="x02220" data-fingers="000000" data-base="1" data-scale="0.47" data-hl="000000" data-fixed="1" data-outline="1"></div></div><svg aria-hidden="true" width="29" height="17" viewBox="0 0 40 24" style="flex:none;display:block"><path d="M3 12 H34 M25 4 L35 12 L25 20" fill="none" stroke="#C58C42" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="A7M" data-frets="x02120" data-fingers="000000" data-base="1" data-scale="0.47" data-hl="000100" data-fixed="1" data-outline="1"></div></div></div><div style="font-size:20px;line-height:1.4;color:#132C4A;text-align:center">Na 3ª corda, o Lá (casa 2) desce para <b>Sol♯</b> (casa 1).</div></div><div style="border-radius:16px;background:#E7EEF5;padding:14px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;box-sizing:border-box"><div style="display:flex;align-items:center;justify-content:center;gap:10px"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="D" data-frets="xx0232" data-fingers="000000" data-base="1" data-scale="0.47" data-hl="000000" data-fixed="1" data-outline="1"></div></div><svg aria-hidden="true" width="29" height="17" viewBox="0 0 40 24" style="flex:none;display:block"><path d="M3 12 H34 M25 4 L35 12 L25 20" fill="none" stroke="#C58C42" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="D7M" data-frets="xx0222" data-fingers="000000" data-base="1" data-scale="0.47" data-hl="000010" data-fixed="1" data-outline="1"></div></div></div><div style="font-size:20px;line-height:1.4;color:#132C4A;text-align:center">Na 2ª corda, o Ré (casa 3) desce para <b>Dó♯</b> (casa 2).</div></div><div style="border-radius:16px;background:#E7EEF5;padding:14px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;box-sizing:border-box"><div style="display:flex;align-items:center;justify-content:center;gap:10px"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="E" data-frets="022100" data-fingers="000000" data-base="1" data-scale="0.47" data-hl="000000" data-fixed="1" data-outline="1"></div></div><svg aria-hidden="true" width="29" height="17" viewBox="0 0 40 24" style="flex:none;display:block"><path d="M3 12 H34 M25 4 L35 12 L25 20" fill="none" stroke="#C58C42" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="E7M" data-frets="021100" data-fingers="000000" data-base="1" data-scale="0.47" data-hl="001000" data-fixed="1" data-outline="1"></div></div></div><div style="font-size:20px;line-height:1.4;color:#132C4A;text-align:center">Na 4ª corda, o Mi (casa 2) desce para <b>Ré♯</b> (casa 1).</div></div></div></div><div style="position:absolute;left:48px;right:48px;bottom:26px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #D8E2EC;padding-top:10px;font-size:14px;color:#3C5470"><span>© Projeto Fraterno Amor · Todos os direitos autorais reservados</span><span style="font-weight:700">14</span></div>
+</div></div></section>
+<section data-label="PDF pág 18" data-speaker-notes="" style="background:#FFFFFF;overflow:hidden;font-family:Calibri,Carlito,sans-serif"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;overflow:hidden"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;background:#FFFFFF;color:#132C4A;font-family:Calibri,Carlito,sans-serif">
+  <div style="position:absolute;left:0;right:0;top:0;height:58px;background:#FFFFFF;border-bottom:2px solid #1A3A5C;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding:0 48px"><div style="font-size:13px;font-weight:700;letter-spacing:3px;color:#9A6524">MOMENTO 5</div><div style="font-size:13px;font-weight:700;letter-spacing:3px;color:#9AA3AE">AULA 10 · ACORDES TÉTRADES</div></div><div style="position:absolute;left:48px;right:48px;top:96px"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:34px;font-weight:700;line-height:1.1;color:#132C4A">Todos os acordes com 7M</div><div style="margin-top:6px;font-size:20px;font-style:italic;color:#3C5470">Do C7M ao B7M</div><div aria-hidden="true" style="margin-top:12px;width:90px;height:4px;border-radius:2px;background:#C58C42"></div></div><div data-bp="14" style="position:absolute;left:48px;right:48px;top:200px;display:flex;flex-direction:column;gap:24px"><div style="display:flex;flex-direction:column;gap:16px"><div style="display:flex;align-items:center;gap:14px"><div style="font-size:22px;color:#3C5470">× não toca · ○ corda solta · ● a 7M de cada acorde</div><div style="margin-left:auto"><img src="assets/img/img05.png" alt="" aria-hidden="true" style="flex:none;display:block;width:66px;height:66px;object-fit:contain"></div></div><div style="font-size:22px;font-weight:700;letter-spacing:3px;color:#9A6524">TODOS OS ACORDES COM 7M</div><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:26px 10px"><div style="width:164px;flex:none;display:flex;justify-content:center"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="C7M" data-frets="x32000" data-fingers="000000" data-base="1" data-scale="0.6" data-hl="000010" data-fixed="1" data-outline="1"></div></div></div><div style="width:164px;flex:none;display:flex;justify-content:center"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="D7M" data-frets="xx0222" data-fingers="000000" data-base="1" data-scale="0.6" data-hl="000010" data-fixed="1" data-outline="1"></div></div></div><div style="width:164px;flex:none;display:flex;justify-content:center"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="E7M" data-frets="021100" data-fingers="000000" data-base="1" data-scale="0.6" data-hl="001000" data-fixed="1" data-outline="1"></div></div></div><div style="width:164px;flex:none;display:flex;justify-content:center"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="F7M" data-frets="xx3210" data-fingers="000000" data-base="1" data-scale="0.6" data-hl="000001" data-fixed="1" data-outline="1"></div></div></div><div style="width:164px;flex:none;display:flex;justify-content:center"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="G7M" data-frets="3x443x" data-fingers="000000" data-base="1" data-scale="0.6" data-hl="001000" data-fixed="1" data-outline="1" data-ring="#C58C42"></div><div style="margin-top:4px;font-size:16px;font-weight:700;letter-spacing:1px;color:#9A6524">raciocínio diferente</div></div></div><div style="width:164px;flex:none;display:flex;justify-content:center"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="A7M" data-frets="x02120" data-fingers="000000" data-base="1" data-scale="0.6" data-hl="000100" data-fixed="1" data-outline="1"></div></div></div><div style="width:164px;flex:none;display:flex;justify-content:center"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="B7M" data-frets="x24342" data-fingers="000000" data-base="1" data-scale="0.6" data-hl="000100" data-barre="2,1,5" data-fixed="1" data-outline="1"></div></div></div></div></div><div style="border-radius:16px;background:#FFF2C4;padding:14px 20px;box-sizing:border-box;font-size:22px;line-height:1.5;color:#132C4A;font-size:20px;line-height:1.5">Todos são <b>abertos</b>, menos o <b>B7M</b>, que usa pestana na casa 2. Em cada um, a 7M fica <b>1 casa abaixo da oitava</b> da fundamental.</div></div><div style="position:absolute;left:48px;right:48px;bottom:26px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #D8E2EC;padding-top:10px;font-size:14px;color:#3C5470"><span>© Projeto Fraterno Amor · Todos os direitos autorais reservados</span><span style="font-weight:700">15</span></div>
+</div></div></section>
+<section data-label="PDF pág 19" data-speaker-notes="" style="background:#FFFFFF;overflow:hidden;font-family:Calibri,Carlito,sans-serif"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;overflow:hidden"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;background:#FFFFFF;color:#132C4A;font-family:Calibri,Carlito,sans-serif">
+  <div style="position:absolute;left:0;right:0;top:0;height:58px;background:#FFFFFF;border-bottom:2px solid #1A3A5C;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding:0 48px"><div style="font-size:13px;font-weight:700;letter-spacing:3px;color:#9A6524">EXERCÍCIO · BIBLIOTECA</div><div style="font-size:13px;font-weight:700;letter-spacing:3px;color:#9AA3AE">AULA 10 · ACORDES TÉTRADES</div></div><div style="position:absolute;left:48px;right:48px;top:96px"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:34px;font-weight:700;line-height:1.1;color:#132C4A">Desenhe os acordes com 7M</div><div style="margin-top:6px;font-size:20px;font-style:italic;color:#3C5470">Sem olhar a página anterior: monte cada um no braço e na grade</div><div aria-hidden="true" style="margin-top:12px;width:90px;height:4px;border-radius:2px;background:#C58C42"></div></div><div data-bp="15" style="position:absolute;left:48px;right:48px;top:232px;display:flex;flex-direction:column;gap:30px"><div style="font-size:22px;line-height:1.5;color:#132C4A">Desenhe cada acorde na grade. Marque <b>×</b> nas cordas que não tocam e <b>○</b> nas soltas.</div><div style="margin-top:20px;display:flex;flex-wrap:wrap;justify-content:center;gap:44px 12px"><div class="dgm" data-chord="G7M" data-frets="xxxxxx" data-fingers="000000" data-base="1" data-scale="0.6" data-hl="000000" data-outline="1" role="group" aria-label="Monte o acorde G7M tocando nas casas da grade"></div><div class="dgm" data-chord="C7M" data-frets="xxxxxx" data-fingers="000000" data-base="1" data-scale="0.6" data-hl="000000" data-outline="1" role="group" aria-label="Monte o acorde C7M tocando nas casas da grade"></div><div class="dgm" data-chord="F7M" data-frets="xxxxxx" data-fingers="000000" data-base="1" data-scale="0.6" data-hl="000000" data-outline="1" role="group" aria-label="Monte o acorde F7M tocando nas casas da grade"></div><div class="dgm" data-chord="D7M" data-frets="xxxxxx" data-fingers="000000" data-base="1" data-scale="0.6" data-hl="000000" data-outline="1" role="group" aria-label="Monte o acorde D7M tocando nas casas da grade"></div><div class="dgm" data-chord="B7M" data-frets="xxxxxx" data-fingers="000000" data-base="1" data-scale="0.6" data-hl="000000" data-outline="1" role="group" aria-label="Monte o acorde B7M tocando nas casas da grade"></div><div class="dgm" data-chord="E7M" data-frets="xxxxxx" data-fingers="000000" data-base="1" data-scale="0.6" data-hl="000000" data-outline="1" role="group" aria-label="Monte o acorde E7M tocando nas casas da grade"></div><div class="dgm" data-chord="A7M" data-frets="xxxxxx" data-fingers="000000" data-base="1" data-scale="0.6" data-hl="000000" data-outline="1" role="group" aria-label="Monte o acorde A7M tocando nas casas da grade"></div></div></div><div style="position:absolute;left:48px;right:48px;bottom:26px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #D8E2EC;padding-top:10px;font-size:14px;color:#3C5470"><span>© Projeto Fraterno Amor · Todos os direitos autorais reservados</span><span style="font-weight:700">16</span></div>
+</div></div></section>
+<section data-label="PDF pág 20" data-speaker-notes="" style="background:#FFFFFF;overflow:hidden;font-family:Calibri,Carlito,sans-serif"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;overflow:hidden"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;background:#FFFFFF;color:#132C4A;font-family:Calibri,Carlito,sans-serif">
+  <div style="position:absolute;left:0;right:0;top:0;height:58px;background:#FFFFFF;border-bottom:2px solid #1A3A5C;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding:0 48px"><div style="font-size:13px;font-weight:700;letter-spacing:3px;color:#9A6524">MOMENTO 6</div><div style="font-size:13px;font-weight:700;letter-spacing:3px;color:#9AA3AE">AULA 10 · ACORDES TÉTRADES</div></div><div style="position:absolute;left:48px;right:48px;top:96px"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:34px;font-weight:700;line-height:1.1;color:#132C4A">As tétrades na música</div><div style="margin-top:6px;font-size:20px;font-style:italic;color:#3C5470">Praticando com Mestre Amigo (Nicodemos Costa)</div><div aria-hidden="true" style="margin-top:12px;width:90px;height:4px;border-radius:2px;background:#C58C42"></div></div><div data-bp="16" style="position:absolute;left:48px;right:48px;top:204px;display:flex;flex-direction:column;gap:10px"><div style="border-radius:16px;background:#E7EEF5;padding:10px 20px;box-sizing:border-box;font-size:22px;line-height:1.5;color:#132C4A;"><div style="display:flex;align-items:center;gap:12px"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:20px;font-weight:700;letter-spacing:2px;color:#132C4A">INTRODUÇÃO</div><div style="margin-left:auto"><img src="assets/img/img05.png" alt="" aria-hidden="true" style="flex:none;display:block;width:38px;height:38px;object-fit:contain"></div></div><div style="margin-top:8px"><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px 10px"><div style="width:150px;display:flex;justify-content:center"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="C" data-frets="x32010" data-fingers="000000" data-base="1" data-scale="0.44" data-hl="000000" data-fixed="1" data-outline="1"></div></div></div><div style="width:150px;display:flex;justify-content:center"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="G/B" data-frets="x20033" data-fingers="000000" data-base="1" data-scale="0.44" data-hl="000000" data-fixed="1" data-outline="1"></div></div></div><div style="width:150px;display:flex;justify-content:center"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="Am7" data-frets="x02010" data-fingers="000000" data-base="1" data-scale="0.44" data-hl="000100" data-fixed="1" data-outline="1"></div></div></div><div style="width:150px;display:flex;justify-content:center"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="G" data-frets="320003" data-fingers="000000" data-base="1" data-scale="0.44" data-hl="000000" data-fixed="1" data-outline="1"></div></div></div><div style="width:150px;display:flex;justify-content:center"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="F" data-frets="133211" data-fingers="000000" data-base="1" data-scale="0.44" data-hl="000000" data-barre="1,0,5" data-fixed="1" data-outline="1"></div></div></div><div style="width:150px;display:flex;justify-content:center"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="Em7" data-frets="020000" data-fingers="000000" data-base="1" data-scale="0.44" data-hl="001000" data-fixed="1" data-outline="1"></div></div></div><div style="width:150px;display:flex;justify-content:center"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="Dm7" data-frets="xx0211" data-fingers="000000" data-base="1" data-scale="0.44" data-hl="000010" data-fixed="1" data-outline="1"></div></div></div><div style="width:150px;display:flex;justify-content:center"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="G7" data-frets="320001" data-fingers="000000" data-base="1" data-scale="0.44" data-hl="000001" data-fixed="1" data-outline="1"></div></div></div></div></div></div><div style="border-radius:16px;background:#E7EEF5;padding:10px 20px;box-sizing:border-box;font-size:22px;line-height:1.5;color:#132C4A;"><div style="display:flex;align-items:center;gap:12px"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:20px;font-weight:700;letter-spacing:2px;color:#132C4A">E AÍ, FALTOU ALGUMA COISA?</div><div style="margin-left:auto"><img src="assets/img/img05.png" alt="" aria-hidden="true" style="flex:none;display:block;width:38px;height:38px;object-fit:contain"></div></div><div style="display:flex;align-items:center;justify-content:center;gap:22px;margin-top:8px"><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="G7" data-frets="320001" data-fingers="000000" data-base="1" data-scale="0.44" data-hl="000001" data-fixed="1" data-outline="1"></div></div><svg aria-hidden="true" width="39" height="23" viewBox="0 0 40 24" style="flex:none;display:block"><path d="M3 12 H34 M25 4 L35 12 L25 20" fill="none" stroke="#C58C42" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="display:flex;flex-direction:column;align-items:center"><div style="width:119px;height:158px;border-radius:12px;background:#FFFFFF;border:2.5px dashed #9A6524;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:44px;font-weight:700;color:#9A6524;line-height:1">?</div><div style="font-size:15px;font-weight:700;color:#9A6524;text-align:center;line-height:1.2">falta um<br>acorde</div></div></div><svg aria-hidden="true" width="39" height="23" viewBox="0 0 40 24" style="flex:none;display:block"><path d="M3 12 H34 M25 4 L35 12 L25 20" fill="none" stroke="#C58C42" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="display:flex;flex-direction:column;align-items:center"><div class="dgm" data-chord="Am7" data-frets="x02010" data-fingers="000000" data-base="1" data-scale="0.44" data-hl="000100" data-fixed="1" data-outline="1"></div></div></div><div style="margin-top:10px;text-align:center;font-size:20px">Na música, entre o <b>G7</b> e o <b>Am7</b> entra um acorde que a gente ainda não estudou. Percebeu que falta alguma coisa?</div></div><div style="border-radius:16px;background:#FFF2C4;padding:10px 20px;box-sizing:border-box;color:#132C4A;font-size:20px;line-height:1.5"><b>Ache as tétrades da introdução:</b><div style="display:flex;gap:18px;margin-top:8px"><div style="flex:1 1 0;min-width:0;display:flex;align-items:flex-end;gap:8px;font-size:20px;color:#132C4A"><span style="white-space:nowrap">menor com 7</span><input class="resposta-input" type="text" style="height:26px;font-size:20px" aria-label="Acorde menor com 7 da introdução" placeholder="…"></div><div style="flex:1 1 0;min-width:0;display:flex;align-items:flex-end;gap:8px;font-size:20px;color:#132C4A"><span style="white-space:nowrap">com 7</span><input class="resposta-input" type="text" style="height:26px;font-size:20px" aria-label="Acorde com 7 da introdução" placeholder="…"></div></div><div style="margin-top:10px;font-size:20px">Repare no <b>G7</b> pedindo para voltar ao <b>C</b>: a tensão resolvendo em casa!</div></div></div><div style="position:absolute;left:48px;right:48px;bottom:26px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #D8E2EC;padding-top:10px;font-size:14px;color:#3C5470"><span>© Projeto Fraterno Amor · Todos os direitos autorais reservados</span><span style="font-weight:700">17</span></div>
+</div></div></section>
+<section data-label="PDF pág 21" data-speaker-notes="" style="background:#FFFFFF;overflow:hidden;font-family:Calibri,Carlito,sans-serif"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;overflow:hidden"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;background:#FFFFFF;color:#132C4A;font-family:Calibri,Carlito,sans-serif">
+  <div style="position:absolute;left:0;right:0;top:0;height:58px;background:#FFFFFF;border-bottom:2px solid #1A3A5C;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding:0 48px"><div style="font-size:13px;font-weight:700;letter-spacing:3px;color:#9A6524">ANOTAÇÕES</div><div style="font-size:13px;font-weight:700;letter-spacing:3px;color:#9AA3AE">AULA 10 · ACORDES TÉTRADES</div></div><div style="position:absolute;left:48px;right:48px;top:98px"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:34px;font-weight:700;line-height:1.1;color:#132C4A">Minhas anotações e dúvidas</div><div style="margin-top:6px;font-size:20px;font-style:italic;color:#3C5470">Toque nas linhas e escreva o que você percebeu e o que ficou para perguntar</div><div aria-hidden="true" style="margin-top:12px;width:90px;height:4px;border-radius:2px;background:#C58C42"></div></div><div style="position:absolute;left:48px;right:48px;top:260px;display:flex;flex-direction:column;gap:40px"><div><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:28px;font-weight:700;color:#132C4A">Anotações</div><div aria-hidden="true" style="margin-top:6px;width:70px;height:4px;border-radius:2px;background:#C58C42"></div><textarea class="anotacoes-area" aria-label="Minhas anotações" placeholder="Toque para escrever…"></textarea></div><div><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:28px;font-weight:700;color:#132C4A">Dúvidas</div><div aria-hidden="true" style="margin-top:6px;width:70px;height:4px;border-radius:2px;background:#C58C42"></div><textarea class="anotacoes-area" aria-label="Minhas dúvidas" placeholder="Toque para escrever…"></textarea></div></div><div style="position:absolute;left:48px;right:48px;bottom:26px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #D8E2EC;padding-top:10px;font-size:14px;color:#3C5470"><span>© Projeto Fraterno Amor · Todos os direitos autorais reservados</span><span style="font-weight:700">18</span></div>
+</div></div></section>
+<section data-label="PDF pág 22" data-speaker-notes="" style="background:#FFFFFF;overflow:hidden;font-family:Calibri,Carlito,sans-serif"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;overflow:hidden"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;background:#FFFFFF;color:#132C4A;font-family:Calibri,Carlito,sans-serif">
+  <div style="position:absolute;left:0;right:0;top:0;height:58px;background:#FFFFFF;border-bottom:2px solid #1A3A5C;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding:0 48px"><div style="font-size:13px;font-weight:700;letter-spacing:3px;color:#9A6524">ENCERRAMENTO</div><div style="font-size:13px;font-weight:700;letter-spacing:3px;color:#9AA3AE">AULA 10 · ACORDES TÉTRADES</div></div><div style="position:absolute;left:48px;right:48px;top:98px"><div style="font-family:Cambria,Caladea,Georgia,serif;font-size:34px;font-weight:700;line-height:1.1;color:#132C4A">O que levar desta aula</div><div style="margin-top:6px;font-size:20px;font-style:italic;color:#3C5470">Em 90 minutos, você aprendeu…</div><div aria-hidden="true" style="margin-top:12px;width:90px;height:4px;border-radius:2px;background:#C58C42"></div></div><div style="position:absolute;left:48px;right:48px;top:222px;display:flex;flex-direction:column;gap:18px"><div style="display:flex;align-items:center;gap:18px;padding:10px 22px;border-radius:16px;background:#E7EEF5"><div style="flex:none;width:46px;height:46px;border-radius:50%;background:#1A3A5C;color:#FFFDF6;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:24px;font-weight:700">1</div><div style="font-size:22px;line-height:1.4;color:#132C4A"><b style="font-family:Cambria,Caladea,Georgia,serif;font-size:24px">A tétrade</b><br>Tríade + 7ª: quatro notas diferentes.</div></div><div style="display:flex;align-items:center;gap:18px;padding:10px 22px;border-radius:16px;background:#E7EEF5"><div style="flex:none;width:46px;height:46px;border-radius:50%;background:#1A3A5C;color:#FFFDF6;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:24px;font-weight:700">2</div><div style="font-size:22px;line-height:1.4;color:#132C4A"><b style="font-family:Cambria,Caladea,Georgia,serif;font-size:24px">Nem toda sétima pede resolução</b><br>O acorde com 7 pede resolução pelo trítono; m7 é estável e 7M é cor suave.</div></div><div style="display:flex;align-items:center;gap:18px;padding:10px 22px;border-radius:16px;background:#E7EEF5"><div style="flex:none;width:46px;height:46px;border-radius:50%;background:#1A3A5C;color:#FFFDF6;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:24px;font-weight:700">3</div><div style="font-size:22px;line-height:1.4;color:#132C4A"><b style="font-family:Cambria,Caladea,Georgia,serif;font-size:24px">Acordes com 7</b><br>C, E, A e D viram C7, E7, A7 e D7: a nota desce 2 casas.</div></div><div style="display:flex;align-items:center;gap:18px;padding:10px 22px;border-radius:16px;background:#E7EEF5"><div style="flex:none;width:46px;height:46px;border-radius:50%;background:#1A3A5C;color:#FFFDF6;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:24px;font-weight:700">4</div><div style="font-size:22px;line-height:1.4;color:#132C4A"><b style="font-family:Cambria,Caladea,Georgia,serif;font-size:24px">7 × 7M</b><br>7 e m7 = 2 casas abaixo da oitava da fundamental; 7M = 1 casa abaixo.</div></div><div style="display:flex;align-items:center;gap:18px;padding:10px 22px;border-radius:16px;background:#E7EEF5"><div style="flex:none;width:46px;height:46px;border-radius:50%;background:#1A3A5C;color:#FFFDF6;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:24px;font-weight:700">5</div><div style="font-size:22px;line-height:1.4;color:#132C4A"><b style="font-family:Cambria,Caladea,Georgia,serif;font-size:24px">Acordes com 7M</b><br>C7M, A7M e D7M: a fundamental desce só 1 casa. E os m7 essenciais: Am7, Dm7 e Em7.</div></div><div style="display:flex;align-items:center;gap:18px;padding:10px 22px;border-radius:16px;background:#E7EEF5"><div style="flex:none;width:46px;height:46px;border-radius:50%;background:#1A3A5C;color:#FFFDF6;display:flex;align-items:center;justify-content:center;font-family:Cambria,Caladea,Georgia,serif;font-size:24px;font-weight:700">6</div><div style="font-size:22px;line-height:1.4;color:#132C4A"><b style="font-family:Cambria,Caladea,Georgia,serif;font-size:24px">Na música</b><br>As tétrades de Mestre Amigo (Nicodemos Costa).</div></div><div style="font-size:22px;line-height:1.5;color:#3C5470;text-align:center;margin-top:6px">Consulte os acordes: <button type="button" class="consulta-link" data-goto="8" aria-label="Ir para os acordes com 7ª, página 8">com 7ª (página 8)</button>, <button type="button" class="consulta-link" data-goto="9" aria-label="Ir para os acordes menores com 7, página 9">m7 (página 9)</button> e <button type="button" class="consulta-link" data-goto="15" aria-label="Ir para os acordes com 7M, página 15">7M (página 15)</button>.</div></div><div style="position:absolute;left:48px;right:48px;bottom:26px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #D8E2EC;padding-top:10px;font-size:14px;color:#3C5470"><span>© Projeto Fraterno Amor · Todos os direitos autorais reservados</span><span style="font-weight:700">19</span></div>
+</div></div></section>
+<section data-label="PDF pág 23" data-speaker-notes="" style="background:#FFFFFF;overflow:hidden;font-family:Calibri,Carlito,sans-serif"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;overflow:hidden"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;background:#FFFFFF;color:#132C4A;font-family:Calibri,Carlito,sans-serif">
+  <div style="position:absolute;left:24px;right:24px;top:24px;height:536px;border:3px solid #1A3A5C;box-sizing:border-box"></div>
+  <img src="assets/img/img02.png" alt="Projeto Fraterno Amor" style="position:absolute;left:48px;top:44px;height:52px;width:53px">
+  <div style="position:absolute;left:116px;top:58px;font-size:20px;font-style:italic;color:#3C5470">Projeto Fraterno Amor</div>
+  <div style="position:absolute;right:48px;top:62px;font-size:18px;font-weight:700;letter-spacing:5px;color:#9A6524">AULA 10</div>
+  <div style="position:absolute;left:48px;right:48px;top:230px;font-family:Cambria,Caladea,Georgia,serif;font-size:66px;font-weight:700;line-height:1.02;color:#132C4A">Até a próxima aula!</div>
+  <div style="position:absolute;left:48px;right:48px;top:312px;font-family:Cambria,Caladea,Georgia,serif;font-size:30px;font-weight:700;color:#9A6524">Acordes Tétrades</div>
+  <div style="position:absolute;left:48px;right:48px;top:372px;font-size:22px;font-style:italic;line-height:1.4;color:#3C5470">Continue treinando: monte, ouça e compare o 7, o 7M e o m7.</div>
+  <div style="position:absolute;left:48px;top:620px;width:700px;display:flex;align-items:flex-end;gap:24px"><div style="flex:none;width:230px;height:230px;display:flex;align-items:center;justify-content:center"><img src="assets/img/img03.png" alt="" aria-hidden="true" style="height:230px;width:auto;transform:rotate(45deg);display:block"></div><div style="font-size:24px;line-height:1.4;color:#132C4A;margin-bottom:8px"><b style="font-family:Cambria,Caladea,Georgia,serif;font-size:28px">Revise com som</b><br>Toque nos diagramas e nos violões para ouvir cada acorde — e no símbolo da última página, Mestre Amigo.</div></div>
+  <div style="position:absolute;left:48px;right:48px;bottom:26px;border-top:1px solid #D8E2EC;padding-top:10px;font-size:14px;color:#3C5470">© Projeto Fraterno Amor · Todos os direitos autorais reservados</div>
+</div></div></section>
+<section data-label="PDF pág 24" data-speaker-notes="" style="background:#FFFFFF;overflow:hidden;font-family:Calibri,Carlito,sans-serif"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;overflow:hidden"><div style="position:absolute;left:0;top:0;width:794px;height:1123px;background:#FFFFFF;color:#132C4A;font-family:Calibri,Carlito,sans-serif">
+  <a class="simbolo-btn" href="https://www.youtube.com/watch?v=-tR3_DqdGQI" target="_blank" rel="noopener noreferrer" aria-label="Ouvir Mestre Amigo no YouTube"><img src="assets/img/img02.png" alt="Símbolo do Projeto Fraterno Amor"></a></div></div></section>
+
+
+</deck-stage>
+
+
+
+<script src="deck-stage.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* Espaço/Enter num botão da página não deve virar a folha junto */
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === ' ' || e.key === 'Enter') && e.target && e.target.closest &&
+        e.target.closest('deck-stage button')) e.stopPropagation();
+  }, true);
+
+  /* ---------- sumário clicável ---------- */
+  document.querySelectorAll('[data-goto]').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var st = document.querySelector('deck-stage');
+      if (st && st.goTo) st.goTo(parseInt(btn.getAttribute('data-goto'), 10));
+    });
+  });
+
+  /* ---------- treino de ouvido: tocar para marcar 7, 7M ou m7 ---------- */
+  document.querySelectorAll('.ouvido-opcao').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var grupo = btn.parentElement.querySelectorAll('.ouvido-opcao');
+      var jaMarcado = btn.getAttribute('aria-pressed') === 'true';
+      grupo.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      if (!jaMarcado) btn.setAttribute('aria-pressed', 'true');
+    });
+  });
+  var limparOuvido = document.getElementById('limpar-ouvido');
+  if (limparOuvido) {
+    limparOuvido.addEventListener('click', function (e) {
+      e.stopPropagation();
+      document.querySelectorAll('.ouvido-opcao').forEach(function (b) {
+        b.setAttribute('aria-pressed', 'false');
+      });
+    });
+  }
+
+  /* ---------- página 4: arrastar os cards das notas para os quadradinhos ---------- */
+  (function () {
+    var sec = document.querySelectorAll('deck-stage > section')[4];
+    if (!sec) return;
+    var cards = [], slots = [];
+    sec.querySelectorAll('div').forEach(function (d) {
+      var st = d.getAttribute('style') || '';
+      if (st.indexOf('width:48px;height:50px') !== -1) cards.push(d);
+      else if (st.indexOf('width:64px;height:66px') !== -1) slots.push(d);
+    });
+    if (!cards.length || !slots.length) return;
+    var selecionada = null;
+    var resultadoEl = null;
+    function limpaMarca(slot) {
+      slot.classList.remove('certo', 'errado');
+      if (slot.dataset.rotulo) slot.setAttribute('aria-label', slot.dataset.rotulo);
+      if (resultadoEl) resultadoEl.textContent = '';
+    }
+    function marcaSelecao(card) {
+      cards.forEach(function (c) { c.classList.toggle('selecionada', c === card); });
+      selecionada = card;
+    }
+    function coloca(slot, nota) {
+      limpaMarca(slot);
+      slot.textContent = nota;
+      slot.classList.add('preenchido');
+      slot.style.display = 'flex';
+      slot.style.alignItems = 'center';
+      slot.style.justifyContent = 'center';
+      slot.style.fontFamily = 'Cambria,Caladea,Georgia,serif';
+      slot.style.fontSize = '30px';
+      slot.style.fontWeight = '700';
+      slot.style.color = '#132C4A';
+    }
+    function limpa(slot) {
+      limpaMarca(slot);
+      slot.textContent = '';
+      slot.classList.remove('preenchido');
+    }
+    function slotEm(x, y) {
+      var el = document.elementFromPoint(x, y);
+      while (el && el !== sec) {
+        if (slots.indexOf(el) !== -1) return el;
+        el = el.parentElement;
+      }
+      return null;
+    }
+    function arrasta(origem, nota, e, aoSoltar) {
+      var r = origem.getBoundingClientRect();
+      var ghost = origem.cloneNode(true);
+      ghost.removeAttribute('id');
+      ghost.style.cssText += ';position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;margin:0;z-index:2147483000;pointer-events:none;opacity:.92;box-shadow:0 10px 24px rgba(19,44,74,.35);transform:scale(1.06) rotate(-2deg)';
+      ghost.style.fontSize = Math.round(r.height * 0.46) + 'px';
+      ghost.style.display = 'flex'; ghost.style.alignItems = 'center'; ghost.style.justifyContent = 'center';
+      if (!ghost.textContent.trim()) ghost.textContent = nota;
+      document.body.appendChild(ghost);
+      var dx = e.clientX - r.left, dy = e.clientY - r.top, moveu = false, alvo = null;
+      function move(ev) {
+        if (Math.abs(ev.clientX - e.clientX) + Math.abs(ev.clientY - e.clientY) > 6) moveu = true;
+        ghost.style.left = (ev.clientX - dx) + 'px';
+        ghost.style.top = (ev.clientY - dy) + 'px';
+        var novo = slotEm(ev.clientX, ev.clientY);
+        if (novo !== alvo) {
+          if (alvo) alvo.classList.remove('alvo');
+          alvo = novo;
+          if (alvo) alvo.classList.add('alvo');
+        }
+      }
+      function up(ev) {
+        document.removeEventListener('pointermove', move);
+        document.removeEventListener('pointerup', up);
+        document.removeEventListener('pointercancel', up);
+        if (alvo) alvo.classList.remove('alvo');
+        ghost.remove();
+        aoSoltar(moveu ? slotEm(ev.clientX, ev.clientY) : null, moveu);
+      }
+      document.addEventListener('pointermove', move);
+      document.addEventListener('pointerup', up);
+      document.addEventListener('pointercancel', up);
+    }
+    cards.forEach(function (card) {
+      card.classList.add('nota-card');
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('aria-label', 'Nota ' + card.textContent.trim() + ': arraste para um quadradinho do exercício');
+      card.addEventListener('click', function (e) { e.stopPropagation(); });
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault(); e.stopPropagation();
+          marcaSelecao(selecionada === card ? null : card);
+        }
+      });
+      card.addEventListener('pointerdown', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        var nota = card.textContent.trim();
+        arrasta(card, nota, e, function (slot, moveu) {
+          if (slot) { coloca(slot, nota); marcaSelecao(null); }
+          else if (!moveu) marcaSelecao(selecionada === card ? null : card);
+        });
+      });
+    });
+    var acordesEx = ['C7', 'D7', 'E7', 'G7', 'A7', 'Am7'];
+    var papeisEx = ['Fundamental', 'Terça', 'Quinta', 'Sétima'];
+    slots.forEach(function (slot, i) {
+      slot.classList.add('nota-slot');
+      slot.setAttribute('role', 'button');
+      slot.setAttribute('tabindex', '0');
+      slot.dataset.rotulo = 'Quadradinho ' + papeisEx[i % 4] + ' do ' + acordesEx[Math.floor(i / 4)];
+      slot.setAttribute('aria-label', slot.dataset.rotulo);
+      slot.addEventListener('click', function (e) { e.stopPropagation(); });
+      slot.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault(); e.stopPropagation();
+          if (selecionada) { coloca(slot, selecionada.textContent.trim()); marcaSelecao(null); }
+          else if (slot.textContent.trim()) limpa(slot);
+        }
+      });
+      slot.addEventListener('pointerdown', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        if (selecionada) {
+          coloca(slot, selecionada.textContent.trim());
+          marcaSelecao(null);
+          return;
+        }
+        var nota = slot.textContent.trim();
+        if (!nota) return;
+        arrasta(slot, nota, e, function (destino, moveu) {
+          if (!moveu) { limpa(slot); return; }
+          if (destino && destino !== slot) { coloca(destino, nota); limpa(slot); }
+          else if (!destino) limpa(slot);
+        });
+      });
+    });
+
+    /* gabarito: C7, D7, E7, G7, A7, Am7 (fundamental, terça, quinta, sétima) */
+    var gabarito = [
+      'C', 'E', 'G', 'B\u266d',
+      'D', 'F\u266f', 'A', 'C',
+      'E', 'G\u266f', 'B', 'D',
+      'G', 'B', 'D', 'F',
+      'A', 'C\u266f', 'E', 'G',
+      'A', 'C', 'E', 'G'
+    ];
+    var acoes = document.createElement('div');
+    acoes.className = 'acoes-exercicio acoes-topo';
+    var linhaBotoes = document.createElement('div');
+    linhaBotoes.className = 'linha-botoes';
+    resultadoEl = document.createElement('span');
+    resultadoEl.className = 'conferir-resultado';
+    resultadoEl.setAttribute('aria-live', 'polite');
+    var conferirBtn = document.createElement('button');
+    conferirBtn.type = 'button';
+    conferirBtn.className = 'conferir-btn';
+    conferirBtn.textContent = 'Conferir';
+    conferirBtn.setAttribute('aria-label', 'Conferir as respostas do exercício: certo fica verde, errado fica vermelho');
+    conferirBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var acertos = 0, preenchidos = 0;
+      slots.forEach(function (slot, i) {
+        var resposta = slot.textContent.trim();
+        if (!resposta) {
+          slot.classList.remove('certo', 'errado');
+          slot.setAttribute('aria-label', slot.dataset.rotulo);
+          return;
+        }
+        preenchidos++;
+        var certo = resposta === gabarito[i];
+        slot.classList.toggle('certo', certo);
+        slot.classList.toggle('errado', !certo);
+        slot.setAttribute('aria-label', slot.dataset.rotulo + (certo ? ': certo' : ': errado'));
+        if (certo) acertos++;
+      });
+      resultadoEl.textContent = !preenchidos
+        ? 'Nada preenchido ainda'
+        : acertos === preenchidos && preenchidos === slots.length
+          ? 'Tudo certo: ' + acertos + ' de ' + slots.length + '!'
+          : acertos + ' de ' + preenchidos + (preenchidos === 1 ? ' preenchida certa' : ' preenchidas certas');
+    });
+    var limparBtn = document.createElement('button');
+    limparBtn.type = 'button';
+    limparBtn.className = 'limpar-btn';
+    limparBtn.textContent = 'Limpar respostas';
+    limparBtn.setAttribute('aria-label', 'Limpar as respostas do exercício para refazer');
+    limparBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      slots.forEach(function (slot) { limpa(slot); });
+      marcaSelecao(null);
+      resultadoEl.textContent = '';
+    });
+    linhaBotoes.appendChild(limparBtn);
+    linhaBotoes.appendChild(conferirBtn);
+    acoes.appendChild(linhaBotoes);
+    acoes.appendChild(resultadoEl);
+    var caixaEx = sec.querySelector('[data-bp="4"]');
+    if (caixaEx && caixaEx.parentElement) caixaEx.parentElement.appendChild(acoes);
+  })();
+
+  /* ---------- Conferir: ouvido, grades de desenhar e "Ache as tétrades" ---------- */
+  (function () {
+    var secoes = document.querySelectorAll('deck-stage > section');
+    function novoResultado() {
+      var r = document.createElement('span');
+      r.className = 'conferir-resultado';
+      r.setAttribute('aria-live', 'polite');
+      return r;
+    }
+    function novoBotao(rotulo) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'conferir-btn';
+      b.textContent = 'Conferir';
+      b.setAttribute('aria-label', rotulo);
+      return b;
+    }
+    function linhaDeAcoes(caixa, posicao) {
+      var acoes = document.createElement('div');
+      acoes.className = 'acoes-exercicio ' + posicao;
+      var linha = document.createElement('div');
+      linha.className = 'linha-botoes';
+      var resultado = novoResultado();
+      var limpar = document.createElement('button');
+      limpar.type = 'button';
+      limpar.className = 'limpar-btn';
+      limpar.textContent = 'Limpar respostas';
+      limpar.setAttribute('aria-label', 'Limpar as respostas do exercício para refazer');
+      var botao = novoBotao('Conferir as respostas do exercício: certo fica verde, errado fica vermelho');
+      linha.appendChild(limpar);
+      linha.appendChild(botao);
+      acoes.appendChild(linha);
+      acoes.appendChild(resultado);
+      if (caixa && caixa.parentElement) caixa.parentElement.appendChild(acoes);
+      return { resultado: resultado, botao: botao, limpar: limpar };
+    }
+    /* só conta o preenchido: vazio fica sem marcação e fora do placar */
+    function placar(resultado, acertos, preenchidos, total, unidade) {
+      var sing = unidade ? unidade[0] : 'preenchida certa';
+      var plur = unidade ? unidade[1] : 'preenchidas certas';
+      resultado.textContent = !preenchidos
+        ? 'Nada preenchido ainda'
+        : acertos === preenchidos && preenchidos === total
+          ? 'Tudo certo: ' + acertos + ' de ' + total + '!'
+          : acertos + ' de ' + preenchidos + ' ' + (preenchidos === 1 ? sing : plur);
+    }
+
+    /* treino de ouvido (página 13): sons C7M, A7, Dm7, E7M, Em7, G7 */
+    (function () {
+      var gabarito = ['7M', '7', 'm7', '7M', 'm7', '7'];
+      var grupos = [];
+      document.querySelectorAll('.ouvido-opcao').forEach(function (btn) {
+        var pai = btn.parentElement;
+        var g = null;
+        grupos.forEach(function (x) { if (x.pai === pai) g = x; });
+        if (!g) { g = { pai: pai, linha: pai.parentElement, opcoes: [] }; grupos.push(g); }
+        g.opcoes.push(btn);
+      });
+      var limpar = document.getElementById('limpar-ouvido');
+      if (!grupos.length || !limpar) return;
+      var resultado = novoResultado();
+      var botao = novoBotao('Conferir as respostas do treino de ouvido: certo fica verde, errado fica vermelho');
+      var linhaAntiga = limpar.parentElement;
+      var caixaOuvido = secoes[13] ? secoes[13].querySelector('[data-bp="12"]') : null;
+      limpar.removeAttribute('style');
+      limpar.className = 'limpar-btn';
+      var acoes = document.createElement('div');
+      acoes.className = 'acoes-exercicio acoes-topo';
+      var linha = document.createElement('div');
+      linha.className = 'linha-botoes';
+      linha.appendChild(limpar);
+      linha.appendChild(botao);
+      acoes.appendChild(linha);
+      acoes.appendChild(resultado);
+      if (caixaOuvido && caixaOuvido.parentElement) caixaOuvido.parentElement.appendChild(acoes);
+      if (linhaAntiga) linhaAntiga.remove();
+      function limpaGrupo(g) {
+        g.opcoes.forEach(function (b) { b.classList.remove('certo', 'errado'); });
+        g.linha.classList.remove('ouvido-vazia');
+        resultado.textContent = '';
+      }
+      grupos.forEach(function (g) {
+        g.opcoes.forEach(function (btn) {
+          btn.addEventListener('click', function () { limpaGrupo(g); });
+        });
+      });
+      limpar.addEventListener('click', function () { grupos.forEach(limpaGrupo); });
+      botao.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var acertos = 0, preenchidos = 0;
+        grupos.forEach(function (g, i) {
+          var marcada = null;
+          g.opcoes.forEach(function (b) {
+            b.classList.remove('certo', 'errado');
+            if (b.getAttribute('aria-pressed') === 'true') marcada = b;
+          });
+          g.linha.classList.remove('ouvido-vazia');
+          if (!marcada) return;
+          preenchidos++;
+          var certo = marcada.textContent.trim() === gabarito[i];
+          marcada.classList.add(certo ? 'certo' : 'errado');
+          if (certo) acertos++;
+        });
+        placar(resultado, acertos, preenchidos, grupos.length);
+      });
+    })();
+
+    /* grades de "Desenhe os acordes" (páginas 10 e 16): casa a casa */
+    var GABARITO_GRADES = {
+      A7: 'x02020', G7: '320001', B7: 'x21202', D7: 'xx0212', E7: '020100',
+      C7: 'x32310', F7: '131211', G7M: '3x443x', C7M: 'x32000', F7M: 'xx3210',
+      D7M: 'xx0222', B7M: 'x24342', E7M: '021100', A7M: 'x02120'
+    };
+    [[10, '9'], [16, '15']].forEach(function (par) {
+      var sec = secoes[par[0]];
+      if (!sec) return;
+      var grades = Array.prototype.slice.call(sec.querySelectorAll('.dgm'));
+      if (!grades.length) return;
+      var ui = linhaDeAcoes(sec.querySelector('[data-bp="' + par[1] + '"]'), 'acoes-centro');
+      grades.forEach(function (host) {
+        host.addEventListener('dgm-mexeu', function () { ui.resultado.textContent = ''; });
+      });
+      ui.limpar.addEventListener('click', function (e) {
+        e.stopPropagation();
+        grades.forEach(function (host) { if (host.__limpa) host.__limpa(); });
+        ui.resultado.textContent = '';
+      });
+      ui.botao.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var acertos = 0, preenchidas = 0, total = 0;
+        grades.forEach(function (host) {
+          var esperado = (GABARITO_GRADES[host.getAttribute('data-chord')] || '').split('');
+          var atual = host.__fr ? host.__fr() : [];
+          var marcas = esperado.map(function (casa, i) {
+            total++;
+            /* casa vazia ('-'): sem marcação e fora do placar;
+               ×, ○ e bolinha colocada são o preenchido */
+            if (atual[i] == null || String(atual[i]) === '-') return null;
+            preenchidas++;
+            var certo = String(atual[i]) === casa;
+            if (certo) acertos++;
+            return certo ? 'certo' : 'errado';
+          });
+          if (host.__marca) host.__marca(marcas);
+        });
+        placar(ui.resultado, acertos, preenchidas, total, ['casa preenchida certa', 'casas preenchidas certas']);
+      });
+    });
+
+    /* "Ache as tétrades da introdução" (página 17) */
+    (function () {
+      var sec = secoes[17];
+      if (!sec) return;
+      var campos = sec.querySelectorAll('.resposta-input');
+      if (campos.length < 2) return;
+      var ui = linhaDeAcoes(sec.querySelector('[data-bp="16"]'), 'acoes-topo');
+      function acordesEscritos(texto) {
+        var achados = String(texto || '').toLowerCase().match(/[a-g](?:#|♯|b|♭)?m?7m?/g) || [];
+        return achados.map(function (a) { return a.replace('♯', '#').replace('♭', 'b'); });
+      }
+      function mesmoConjunto(a, b) {
+        if (a.length !== b.length) return false;
+        var resto = b.slice();
+        return a.every(function (x) {
+          var i = resto.indexOf(x);
+          if (i === -1) return false;
+          resto.splice(i, 1);
+          return true;
+        });
+      }
+      campos.forEach(function (campo) {
+        campo.addEventListener('input', function () {
+          campo.classList.remove('certo', 'errado');
+          ui.resultado.textContent = '';
+        });
+      });
+      ui.limpar.addEventListener('click', function (e) {
+        e.stopPropagation();
+        campos.forEach(function (campo) {
+          campo.value = '';
+          campo.classList.remove('certo', 'errado');
+        });
+        ui.resultado.textContent = '';
+      });
+      ui.botao.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var respostas = [
+          mesmoConjunto(acordesEscritos(campos[0].value), ['am7', 'em7', 'dm7']),
+          mesmoConjunto(acordesEscritos(campos[1].value), ['g7'])
+        ];
+        var acertos = 0, preenchidos = 0;
+        respostas.forEach(function (certo, i) {
+          if (!campos[i].value.trim()) {
+            campos[i].classList.remove('certo', 'errado');
+            return;
+          }
+          preenchidos++;
+          campos[i].classList.toggle('certo', certo);
+          campos[i].classList.toggle('errado', !certo);
+          if (certo) acertos++;
+        });
+        placar(ui.resultado, acertos, preenchidos, respostas.length);
+      });
+    })();
+  })();
+
+  /* ---------- virada de folha (restaurada da versão interativa original) ---------- */
+  var folhaRaf = null, folhaWraps = [], folhaRestore = null;
+  function limpaFolha() {
+    if (folhaRaf) cancelAnimationFrame(folhaRaf);
+    folhaRaf = null;
+    folhaWraps.forEach(function (w) { w.remove(); });
+    folhaWraps = [];
+    if (folhaRestore) { var r = folhaRestore; folhaRestore = null; r(); }
+  }
+  function viraFolha(e) {
+    var d = e && e.detail;
+    var st = (e && e.target && e.target.shadowRoot) ? e.target : document.querySelector('deck-stage');
+    if (!d || !d.previousSlide || !d.slide || d.previousSlide === d.slide || d.reason === 'init' || !st || !st.shadowRoot) return;
+    if (window.matchMedia && (matchMedia('print').matches || matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var cv = st.shadowRoot.querySelector('.canvas');
+    if (!cv) return;
+    limpaFolha();
+    var ant = d.previousSlide, nov = d.slide, ida = d.index > d.previousIndex;
+    var W = cv.offsetWidth || 794, H = cv.offsetHeight || 1123;
+    var leafEl = ida ? ant : nov, underEl = ida ? nov : ant;
+    var saved = [[leafEl, leafEl.getAttribute('style')], [underEl, underEl.getAttribute('style')]];
+    folhaRestore = function () {
+      saved.forEach(function (pair) {
+        if (pair[1] == null) pair[0].removeAttribute('style');
+        else pair[0].setAttribute('style', pair[1]);
+      });
+    };
+    function show(el, z, extra) {
+      var x = el.style;
+      x.visibility = 'visible'; x.opacity = '1'; x.zIndex = z; x.isolation = 'isolate';
+      if (extra) Object.assign(x, extra);
+    }
+    show(underEl, '1');
+    show(leafEl, '3', { pointerEvents: 'none' });
+    function box(extra) {
+      var v = document.createElement('div');
+      v.style.cssText = 'position:absolute;left:0;top:0;width:' + W + 'px;height:' + H + 'px;pointer-events:none;overflow:hidden;' + (extra || '');
+      return v;
+    }
+    var flapWrap = box('z-index:5;');
+    var flap = box('overflow:visible;transform-origin:0 0;');
+    var cl2 = box('overflow:visible;');
+    var back = box('overflow:visible;background:#EBDDBF;');
+    cl2.appendChild(back); flap.appendChild(cl2); flapWrap.appendChild(flap);
+    folhaWraps = [flapWrap];
+    cv.appendChild(flapWrap);
+    var L = Math.ceil(Math.hypot(W, H)) + 40, rad = Math.PI / 180;
+    function draw(t) {
+      var k = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      var phi = (40 - 37 * k) * rad;
+      var nx = Math.cos(phi), ny = Math.sin(phi);
+      var d0 = W * nx + H * ny + 6, d1 = -10;
+      var dd = d0 + (d1 - d0) * k;
+      var Fx = dd * nx, Fy = dd * ny, tx = -ny, ty = nx;
+      function poly(sg) {
+        var P = [[Fx + tx * L, Fy + ty * L], [Fx - tx * L, Fy - ty * L],
+                 [Fx - tx * L + sg * nx * L, Fy - ty * L + sg * ny * L],
+                 [Fx + tx * L + sg * nx * L, Fy + ty * L + sg * ny * L]];
+        return 'polygon(' + P.map(function (p) { return p[0].toFixed(1) + 'px ' + p[1].toFixed(1) + 'px'; }).join(',') + ')';
+      }
+      var pl = poly(-1);
+      leafEl.style.clipPath = leafEl.style.webkitClipPath = pl;
+      cl2.style.clipPath = cl2.style.webkitClipPath = poly(1);
+      var a = 1 - 2 * nx * nx, b = -2 * nx * ny, c = 1 - 2 * ny * ny;
+      flap.style.transform = 'matrix(' + [a, b, b, c, 2 * dd * nx, 2 * dd * ny].map(function (v) { return v.toFixed(5); }).join(',') + ')';
+    }
+    var T = 1050, t0 = performance.now();
+    function step(now) {
+      var u = Math.min(1, (now - t0) / T);
+      draw(ida ? u : 1 - u);
+      if (u < 1) folhaRaf = requestAnimationFrame(step); else limpaFolha();
+    }
+    draw(ida ? 0 : 1);
+    folhaRaf = requestAnimationFrame(step);
+  }
+  document.addEventListener('slidechange', function (e) {
+    try { viraFolha(e); } catch (err) { limpaFolha(); console.warn('folha', err); }
+  }, true);
+
+  /* ---------- sons dos acordes (amostras em assets/guitar/) ---------- */
+  var OPEN = [40, 45, 50, 55, 59, 64];
+  var NAMES = {40:'E2',41:'F2',42:'Fs2',43:'G2',44:'Gs2',45:'A2',46:'As2',47:'B2',48:'C3',49:'Cs3',50:'D3',51:'Ds3',52:'E3',53:'F3',54:'Fs3',55:'G3',56:'Gs3',57:'A3',58:'As3',59:'B3',60:'C4',61:'Cs4',62:'D4',63:'Ds4',64:'E4',65:'F4',66:'Fs4',67:'G4',68:'Gs4',69:'A4',70:'As4',71:'B4',72:'C5',73:'Cs5',74:'D5'};
+  var ac = null, out = null, cache = {}, live = [];
+  function ctx() {
+    if (!ac) {
+      ac = new (window.AudioContext || window.webkitAudioContext)();
+      var bus = ac.createGain(); bus.gain.value = 0.9;
+      var wet = ac.createGain(); wet.gain.value = 0.12;
+      var dl = ac.createDelay(0.5); dl.delayTime.value = 0.037;
+      var fb = ac.createGain(); fb.gain.value = 0.42;
+      var rl = ac.createBiquadFilter(); rl.type = 'lowpass'; rl.frequency.value = 3200;
+      bus.connect(ac.destination); bus.connect(wet); wet.connect(dl);
+      dl.connect(rl); rl.connect(fb); fb.connect(dl); rl.connect(ac.destination);
+      out = bus;
+    }
+    if (ac.state === 'suspended') ac.resume();
+    return ac;
+  }
+  function loadNote(m) {
+    m = Math.max(40, Math.min(74, m));
+    if (!cache[m]) {
+      cache[m] = fetch('assets/guitar/' + NAMES[m] + '.mp3')
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+        .then(function (b) { return new Promise(function (ok, no) { ctx().decodeAudioData(b, ok, no); }); })
+        .catch(function () { return null; });
+    }
+    return cache[m];
+  }
+  function strum(frets, gap, at) {
+    if (!frets) return;
+    var notes = [];
+    String(frets).split('').forEach(function (f, s) {
+      if (f !== 'x' && OPEN[s] != null) notes.push(OPEN[s] + parseInt(f, 36));
+    });
+    if (!notes.length) return;
+    var a = ctx(), start = a.currentTime + (at || 0);
+    Promise.all(notes.map(loadNote)).then(function (bufs) {
+      var t0 = Math.max(start + 0.03, a.currentTime + 0.02);
+      live.forEach(function (x) {
+        if (x.t < t0) { try { x.g.gain.cancelScheduledValues(t0); x.g.gain.setTargetAtTime(0.0001, t0, 0.05); } catch (e) {} }
+      });
+      live = live.filter(function (x) { return x.t >= t0; });
+      notes.forEach(function (m, k) {
+        var buf = bufs[k]; if (!buf) return;
+        var t = t0 + k * (gap || 0.06) + Math.random() * 0.01;
+        var src = a.createBufferSource(), g = a.createGain();
+        src.buffer = buf; src.detune.value = (Math.random() - 0.5) * 6;
+        g.gain.setValueAtTime(0.55 * (1 - k * 0.04) * (0.85 + Math.random() * 0.3), t);
+        g.gain.setTargetAtTime(0.0001, t + 2.6, 0.6);
+        src.connect(g); g.connect(out); src.start(t); src.stop(t + 5);
+        live.push({ g: g, t: t });
+      });
+    });
+  }
+  window.addEventListener('dgm-play', function (e) {
+    var dt = e && e.detail;
+    if (dt && dt.frets) strum(dt.frets, dt.gap || 0.06);
+  });
+
+  /* ---------- violão "ouvir" (restaurado do original: toca a sequência da página) ---------- */
+  (function () {
+    var VO = { C:'x32010', C7:'x32310', C7M:'x32000', D:'xx0232', D7:'xx0212', D7M:'xx0222',
+               E:'022100', E7:'020100', E7M:'021100', F:'133211', F7:'131211', F7M:'xx3210',
+               G:'320003', G7:'320001', G7M:'3x443x', A:'x02220', A7:'x02020', A7M:'x02120',
+               B7:'x21202', B7M:'x24342', Am:'x02210', Am7:'x02010', Bm7:'x24232', Cm7:'x35343',
+               Dm7:'xx0211', Em7:'020000', Fm7:'131111', Gm7:'353333', 'G/B':'x20033' };
+    /* um item por ícone de violão, na ordem em que aparecem nas 22 telas */
+    var OUVIDO = [
+      { rotulo: 'Ouvir G7 resolve em C',        seq: ['G7', 'C'] },
+      { rotulo: 'Ouvir E7 resolve em Am',       seq: ['E7', 'Am'] },
+      { rotulo: 'Ouvir os acordes',             seq: ['C', 'C7', 'E', 'E7', 'A', 'A7', 'D', 'D7'] },
+      { rotulo: 'Ouvir todos os acordes com 7', seq: ['C7', 'D7', 'E7', 'F7', 'G7', 'A7', 'B7'] },
+      { rotulo: 'Ouvir todos os acordes menores com 7', seq: ['Am7', 'Bm7', 'Cm7', 'Dm7', 'Em7', 'Fm7', 'Gm7'] },
+      { rotulo: 'Ouvir C7',                     seq: ['C7'] },
+      { rotulo: 'Ouvir C7M',                    seq: ['C7M'] },
+      { rotulo: 'Ouvir o acorde 1',             seq: ['C7M'] },
+      { rotulo: 'Ouvir o acorde 2',             seq: ['A7'] },
+      { rotulo: 'Ouvir o acorde 3',             seq: ['Dm7'] },
+      { rotulo: 'Ouvir o acorde 4',             seq: ['E7M'] },
+      { rotulo: 'Ouvir o acorde 5',             seq: ['Em7'] },
+      { rotulo: 'Ouvir o acorde 6',             seq: ['G7'] },
+      { rotulo: 'Ouvir os acordes',             seq: ['C', 'C7M', 'A', 'A7M', 'D', 'D7M', 'E', 'E7M'] },
+      { rotulo: 'Ouvir todos os acordes com 7M', seq: ['C7M', 'D7M', 'E7M', 'F7M', 'G7M', 'A7M', 'B7M'] },
+      { rotulo: 'Ouvir a introdução',           seq: ['C', 'G/B', 'Am7', 'G', 'F', 'Em7', 'Dm7', 'G7'] },
+      { rotulo: 'Ouvir G7 e Am7',               seq: ['G7', 'Am7'] }
+    ];
+    /* pills "ouça G → C / G7 → C" da página de tensão e resolução */
+    document.querySelectorAll('.pill-btn[data-seq]').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        btn.getAttribute('data-seq').split(',').forEach(function (nome, k) {
+          strum(VO[nome], 0.06, k * 1.5);
+        });
+      });
+    });
+
+    var icones = document.querySelectorAll('deck-stage > section img[src="assets/img/img05.png"]');
+    icones.forEach(function (img, i) {
+      var item = OUVIDO[i];
+      if (!item) return;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'violao-btn';
+      btn.setAttribute('aria-label', item.rotulo);
+      btn.title = item.rotulo;
+      var w = img.style.width, h = img.style.height;
+      if (w) btn.style.width = w;
+      if (h) btn.style.height = h;
+      img.parentNode.insertBefore(btn, img);
+      btn.appendChild(img);
+      img.removeAttribute('aria-hidden');
+      img.style.width = '100%';
+      img.style.height = '100%';
+      img.style.pointerEvents = 'none';
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var passo = item.seq.length > 2 ? 1.1 : 1.5;
+        item.seq.forEach(function (nome, k) { strum(VO[nome], 0.06, k * passo); });
+      });
+    });
+  })();
+
+  /* ---------- diagrama de acorde (mesma lógica do componente original) ---------- */
+  function el(tag, style, text) {
+    var n = document.createElement(tag);
+    if (style) n.setAttribute('style', style);
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function renderDiagram(host) {
+    var p = {
+      chord: host.getAttribute('data-chord') || '',
+      frets: host.getAttribute('data-frets') || 'xxxxxx',
+      fingers: host.getAttribute('data-fingers') || '000000',
+      base: host.getAttribute('data-base') || '1',
+      scale: host.getAttribute('data-scale') || '1',
+      hl: host.getAttribute('data-hl') || '000000',
+      barre: host.getAttribute('data-barre') || '',
+      fixed: host.getAttribute('data-fixed') || '',
+      outline: host.getAttribute('data-outline') || '',
+      ring: host.getAttribute('data-ring') || '',
+      bg: host.getAttribute('data-bg') || ''
+    };
+    var state = { d: null, tip: null, mark: null };
+    var tipTimer = null, tipSeq = 0;
+
+    function init() {
+      /* grade de desenhar (não fixa) começa vazia: '-' é casa sem marcação,
+         diferente de × (não toca) e ○ (solta), que o aluno marca */
+      if (!p.fixed || String(p.fixed) === '0' || String(p.fixed) === 'false') {
+        return { fr: ['-', '-', '-', '-', '-', '-'], fg: ['0', '0', '0', '0', '0', '0'] };
+      }
+      return {
+        fr: String(p.frets).split('').slice(0, 6).map(function (x) { return x === 'a' ? '10' : x === 'b' ? '11' : x === 'c' ? '12' : x; }),
+        fg: String(p.fingers).split('').slice(0, 6)
+      };
+    }
+    function cur() { if (!state.d) state.d = init(); return state.d; }
+    function enc(c) { return c === '-' ? 'x' : c === '10' ? 'a' : c === '11' ? 'b' : c === '12' ? 'c' : c; }
+    function play(frets, gap) {
+      try { window.dispatchEvent(new CustomEvent('dgm-play', { detail: { frets: frets, gap: gap } })); } catch (e) {}
+    }
+    function note(s, c) {
+      var f = ['x', 'x', 'x', 'x', 'x', 'x']; f[s] = enc(c); play(f.join(''), 0);
+    }
+    function nm(s, c) {
+      var L = ['C', 'D', 'E', 'F', 'G', 'A', 'B'], LP = [0, 2, 4, 5, 7, 9, 11],
+          OFF = [0, 1, 1, 2, 2, 3, 4, 4, 5, 5, 6, 6];
+      var FB = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
+      var pc = ([40, 45, 50, 55, 59, 64][s] + parseInt(c, 10)) % 12;
+      var m = String(p.chord || '').match(/^([A-G])([♯♭#b]?)/);
+      if (!m) return FB[pc];
+      var r = L.indexOf(m[1]),
+          rp = (LP[r] + (m[2] === '♯' || m[2] === '#' ? 1 : m[2] === '♭' || m[2] === 'b' ? -1 : 0) + 12) % 12;
+      var li = (r + OFF[(pc - rp + 12) % 12]) % 7;
+      var df = (pc - LP[li] + 12) % 12; if (df > 6) df -= 12;
+      return df === 0 ? L[li] : df === 1 ? L[li] + '♯' : df === -1 ? L[li] + '♭' : FB[pc];
+    }
+    function tip(text, y) {
+      var id = ++tipSeq;
+      state.tip = { text: text, y: y, id: id };
+      draw();
+      clearTimeout(tipTimer);
+      tipTimer = setTimeout(function () {
+        if (state.tip && state.tip.id === id) { state.tip = null; draw(); }
+      }, 2200);
+    }
+    function chordTip(fr) {
+      var names = [];
+      fr.forEach(function (c, i) { if (c !== 'x' && c !== '-') names.push(nm(i, c)); });
+      tip(names.reverse().join('\n'), 225);
+    }
+
+    function draw() {
+      var base = Number(p.base || 1), hl = String(p.hl || '000000'),
+          bp = String(p.barre || '').split(',').map(Number),
+          bar = bp.length === 3 && bp.every(function (n) { return !isNaN(n); }) ? bp : null;
+      var fixed = !!p.fixed && String(p.fixed) !== '0' && String(p.fixed) !== 'false';
+      var outline = !!p.outline && String(p.outline) !== '0' && String(p.outline) !== 'false';
+      var INK = '#1A3A5C';
+      var d = fixed ? init() : cur();
+      var Z = Number(p.scale || 1) || 1;
+      function X(i) { return 50 + i * 38; }
+      /* cordas de 1.6px finais, trastes de 1.2px e pestana superior de
+         4px, iguais em todo diagrama, qualquer escala; as posições das
+         linhas são exatas (sem arredondar uma a uma, o que alternaria a
+         fase entre cordas vizinhas) e quem alinha à grade é o diagrama
+         inteiro, em alinharDiagramas() abaixo */
+      var gridTop = 125, gridBottom = 325 + 1.2 / Z;
+      var strings = [], marks = [], dots = [], cells = [];
+      function upd(fn, corda) {
+        var n = { fr: d.fr.slice(), fg: d.fg.slice() }; fn(n);
+        state.d = n;
+        if (state.mark && corda != null) state.mark[corda] = null;
+        try { host.dispatchEvent(new CustomEvent('dgm-mexeu')); } catch (e) {}
+        draw();
+      }
+      var noop = function () {};
+      for (var i = 0; i < 6; i++) (function (i) {
+        var sw = 1 / Z; /* corda: 1px finais, a mais fina (padrão 17/12) */
+        strings.push({ left: X(i) - sw / 2, w: sw });
+        var c = d.fr[i];
+        var isDot = c !== 'x' && c !== '0' && c !== '-', hi = hl[i] === '1';
+        if (!isDot) {
+          var marca = state.mark && state.mark[i];
+          marks.push({
+            left: X(i), t: c === 'x' ? '×' : c === '0' ? '○' : '',
+            bg: marca === 'certo' ? '#BFE3C6' : marca === 'errado' ? '#F6C7C2' : hi && c === '0' ? '#7AABD0' : 'transparent',
+            c: marca === 'certo' ? '#1B5E20' : marca === 'errado' ? '#B71C1C' : hi && c === '0' ? '#1A3A5C' : (outline ? INK : '#7AABD0'),
+            cur: fixed && c === 'x' ? 'default' : 'pointer',
+            click: fixed
+              ? (c === '0' ? function () { note(i, '0'); tip(nm(i, '0'), 104); } : noop)
+              : function () { upd(function (n) { n.fr[i] = c === '-' ? '0' : c === '0' ? 'x' : '-'; n.fg[i] = '0'; }, i); }
+          });
+        } else {
+          marks.push({
+            left: X(i), t: '', bg: 'transparent', c: '#7AABD0',
+            cur: fixed ? 'default' : 'pointer',
+            click: fixed ? noop : function () { upd(function (n) { n.fr[i] = 'x'; n.fg[i] = '0'; }, i); }
+          });
+          var f = d.fg[i] && d.fg[i] !== '0' ? d.fg[i] : '';
+          if (!(bar && i >= bar[1] && i <= bar[2] && Number(c) === bar[0])) {
+            var marcaDot = state.mark && state.mark[i];
+            dots.push({
+              left: X(i), top: 126 + (Number(c) - base) * 50 + 25, f: f,
+              bg: marcaDot === 'certo' ? '#2E7D32' : marcaDot === 'errado' ? '#C62828' : hi ? '#7AABD0' : '#C58C42',
+              c: marcaDot ? '#FFFFFF' : '#1A3A5C',
+              click: fixed
+                ? function () { note(i, c); tip(nm(i, c), 126 + (Number(c) - base) * 50 + 25); }
+                : function () { upd(function (n) { var nx = (Number(n.fg[i]) || 0) + 1; if (nx > 4) { n.fr[i] = 'x'; n.fg[i] = '0'; } else n.fg[i] = String(nx); }, i); }
+            });
+          }
+        }
+        if (!fixed) for (var r = 0; r < 4; r++) (function (r) {
+          cells.push({
+            left: X(i), top: 126 + r * 50,
+            click: function () { upd(function (n) { n.fr[i] = String(base + r); n.fg[i] = '0'; }, i); note(i, String(base + r)); }
+          });
+        })(r);
+      })(i);
+      var frets = [0, 1, 2, 3, 4].map(function (k) {
+        var h = (k === 0 ? 4 : 1.2) / Z; /* pestana superior 4px finais; trastes 1.2px finais */
+        return { left: 45, w: 200, top: 125 + k * 50, h: h };
+      });
+      var bars = bar ? [{
+        left: X(bar[1]) - 19, w: X(bar[2]) - X(bar[1]) + 38,
+        top: 126 + (bar[0] - base) * 50 + 25 - 13,
+        f: d.fg[bar[1]] && d.fg[bar[1]] !== '0' ? d.fg[bar[1]] : '1',
+        bg: [0, 1, 2, 3, 4, 5].some(function (k) { return k >= bar[1] && k <= bar[2] && hl[k] === '1' && Number(d.fr[k]) === bar[0]; }) ? '#7AABD0' : '#C58C42',
+        pe: fixed ? 'auto' : 'none',
+        click: fixed ? function () { note(bar[1], String(bar[0])); tip(nm(bar[1], String(bar[0])), 126 + (bar[0] - base) * 50 + 25); } : noop
+      }] : [];
+
+      var root = el('div',
+        'position:relative;width:270px;height:360px;background:' + (outline ? (p.bg || '#FFFFFF') : '#1A3A5C') +
+        ';box-shadow:' + (outline ? 'inset 0 0 0 4px ' + (p.ring || '#1A3A5C') : 'none') +
+        ';border-radius:18px;font-family:Calibri,Carlito,sans-serif;zoom:' + Z + ';user-select:none');
+      var name = el('div',
+        'position:absolute;left:0;right:0;top:12px;text-align:center;font-family:Cambria,Caladea,Georgia,serif;font-size:50px;font-weight:700;color:' +
+        (outline ? INK : '#FFFDF6') + ';cursor:pointer', p.chord);
+      name.title = 'Ouvir o acorde';
+      name.addEventListener('click', function () {
+        play(d.fr.map(enc).join(''), 0.06); chordTip(d.fr);
+      });
+      root.appendChild(name);
+      marks.forEach(function (m) {
+        var n = el('div',
+          'position:absolute;left:' + m.left + 'px;top:85px;width:38px;height:38px;margin-left:-19px;border-radius:50%;background:' + m.bg +
+          ';text-align:center;font-size:28px;font-weight:700;line-height:38px;color:' + m.c + ';cursor:' + m.cur, m.t);
+        n.addEventListener('click', m.click);
+        root.appendChild(n);
+      });
+      /* cordas e trastes num único SVG (traço de verdade, sem arredondar em pixels):
+         as 6 cordas com a mesma espessura, a da corda mais fina (1px finais);
+         trastes um pouquinho mais grossos (1.5px); pestana superior 4px */
+      (function () {
+        var NS = 'http://www.w3.org/2000/svg', COL = outline ? INK : '#C5DCF0';
+        var svg = document.createElementNS(NS, 'svg');
+        svg.setAttribute('width', '270'); svg.setAttribute('height', '360'); svg.setAttribute('viewBox', '0 0 270 360');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.setAttribute('style', 'position:absolute;left:0;top:0;overflow:visible;pointer-events:none');
+        svg.setAttribute('shape-rendering', 'geometricPrecision');
+        function path(dd, w) {
+          var q = document.createElementNS(NS, 'path');
+          q.setAttribute('d', dd); q.setAttribute('fill', 'none'); q.setAttribute('stroke', COL); q.setAttribute('stroke-width', String(w));
+          svg.appendChild(q);
+        }
+        var ds = '';
+        strings.forEach(function (s) { ds += 'M' + (s.left + s.w / 2) + ' ' + gridTop + 'V' + gridBottom; });
+        path(ds, 1 / Z);
+        var dfr = '';
+        frets.forEach(function (f) { if (f.top > 125) dfr += 'M' + f.left + ' ' + (f.top + f.h / 2) + 'H' + (f.left + f.w); });
+        path(dfr, 1.5 / Z);
+        path('M45 ' + (125 + 2 / Z) + 'H245', 4 / Z);
+        root.appendChild(svg);
+      })();
+      cells.forEach(function (c) {
+        var n = el('div',
+          'position:absolute;left:' + c.left + 'px;top:' + c.top + 'px;width:38px;height:50px;margin-left:-19px;cursor:pointer');
+        n.addEventListener('click', c.click);
+        root.appendChild(n);
+      });
+      bars.forEach(function (b) {
+        var n = el('div',
+          'position:absolute;left:' + b.left + 'px;top:' + b.top + 'px;width:' + b.w + 'px;height:26px;border-radius:13px;background:' + b.bg +
+          ';color:#1A3A5C;pointer-events:' + b.pe + ';cursor:pointer');
+        n.appendChild(el('div', 'width:38px;text-align:center;font-size:22px;font-weight:700;line-height:26px', b.f));
+        n.addEventListener('click', b.click);
+        root.appendChild(n);
+      });
+      dots.forEach(function (pt) {
+        var n = el('div',
+          'position:absolute;left:' + pt.left + 'px;top:' + pt.top + 'px;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:' + pt.bg +
+          ';color:' + (pt.c || '#1A3A5C') + ';display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;cursor:pointer', pt.f);
+        n.addEventListener('click', pt.click);
+        root.appendChild(n);
+      });
+      if (state.tip) {
+        var t = el('div',
+          'position:absolute;right:calc(100% + 0.5em);top:' + state.tip.y + 'px;transform:translateY(-50%);z-index:20;pointer-events:none;background:#FFF2C4;color:#132C4A;border-radius:0.4em;padding:0.18em 0.55em;font-family:Cambria,Caladea,Georgia,serif;font-size:' +
+          Math.round(20 / Z) + 'px;font-weight:700;line-height:1.15;text-align:center;white-space:pre-line;box-shadow:0 4px 14px rgba(0,0,0,.3)',
+          state.tip.text);
+        t.appendChild(el('div',
+          'position:absolute;right:-0.22em;top:50%;width:0.44em;height:0.44em;background:#FFF2C4;transform:translateY(-50%) rotate(45deg)'));
+        root.appendChild(t);
+      }
+      if (base > 1) {
+        root.appendChild(el('div',
+          'position:absolute;left:0;top:134px;width:30px;text-align:right;white-space:nowrap;line-height:34px;font-size:26px;font-weight:700;color:' +
+          (outline ? INK : '#C5DCF0'), base + 'ª'));
+      }
+      root.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); });
+      host.textContent = '';
+      host.appendChild(root);
+    }
+    host.__fr = function () { return cur().fr.slice(); };
+    host.__marca = function (marcas) { state.mark = marcas; draw(); };
+    host.__limpa = function () { state.d = init(); state.mark = null; state.tip = null; draw(); };
+    draw();
+  }
+
+  document.querySelectorAll('.dgm').forEach(renderDiagram);
+
+  /* Alinha cada diagrama à grade inteira de pixels (deslocamento de no
+     máximo meio pixel): sem isso, diagramas vizinhos caem em fases
+     fracionárias diferentes e a mesma corda parece mais grossa num
+     diagrama do que no outro. Na tela, a grade é a do pixel da tela
+     (a página é escalada pelo deck); na impressão, a da página. */
+  function alinharDiagramas(pagina) {
+    var hosts = Array.prototype.slice.call(document.querySelectorAll('.dgm'));
+    var ajustes = [];
+    hosts.forEach(function (host) { host.style.transform = ''; });
+    hosts.forEach(function (host) {
+      var root = host.firstElementChild;
+      var section = host.closest ? host.closest('section') : null;
+      if (!root || !section) return;
+      var sr = section.getBoundingClientRect(), rr = root.getBoundingClientRect();
+      if (!sr.width || !rr.width) return;
+      var escala = sr.width / 794; /* largura de projeto da página */
+      var dx, dy;
+      if (pagina) {
+        var x = (rr.left - sr.left) / escala, y = (rr.top - sr.top) / escala;
+        dx = Math.round(x) - x; dy = Math.round(y) - y;
+      } else {
+        dx = (Math.round(rr.left) - rr.left) / escala;
+        dy = (Math.round(rr.top) - rr.top) / escala;
+      }
+      ajustes.push({ host: host, dx: dx, dy: dy });
+    });
+    ajustes.forEach(function (a) {
+      if (Math.abs(a.dx) > 0.001 || Math.abs(a.dy) > 0.001) {
+        a.host.style.transform = 'translate(' + a.dx + 'px,' + a.dy + 'px)';
+      }
+    });
+  }
+  function realinhar() { requestAnimationFrame(function () { alinharDiagramas(); }); }
+  alinharDiagramas();
+  realinhar();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { alinharDiagramas(); });
+  window.addEventListener('load', function () { alinharDiagramas(); });
+  window.addEventListener('resize', realinhar);
+  document.addEventListener('slidechange', realinhar);
+  window.addEventListener('beforeprint', function () { alinharDiagramas(true); });
+  window.addEventListener('afterprint', function () { alinharDiagramas(); });
+})();
+</script>
+<script>
+/* Oração inicial: o texto aparece como se alguém estivesse digitando, toda vez que a página é aberta */
+(function () {
+  var alvo = document.querySelector('[data-typing="1"]');
+  if (!alvo) return;
+  var texto = alvo.textContent, timer = null;
+  var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  alvo.style.position = 'relative';
+  function monta() {
+    alvo.textContent = '';
+    var fantasma = document.createElement('span'); fantasma.style.visibility = 'hidden'; fantasma.textContent = texto;
+    var visivel = document.createElement('span'); visivel.style.cssText = 'position:absolute;left:0;top:0;right:0';
+    alvo.appendChild(fantasma); alvo.appendChild(visivel);
+    return visivel;
+  }
+  function digita() {
+    clearInterval(timer);
+    var v = monta();
+    if (reduz) { v.textContent = texto; return; }
+    var i = 0;
+    timer = setInterval(function () {
+      i++; v.textContent = texto.slice(0, i);
+      if (i >= texto.length) clearInterval(timer);
+    }, 38);
+  }
+  function pagina() { var s = alvo; while (s && s.tagName !== 'SECTION') s = s.parentElement; return s; }
+  var sec = pagina();
+  document.addEventListener('slidechange', function (e) {
+    var d = e.detail || {};
+    if (d.slide === sec) { setTimeout(digita, 350); }
+    else if (d.previousSlide === sec) { clearInterval(timer); monta().textContent = texto; }
+  });
+  if (sec && sec.hasAttribute('data-deck-active')) digita();
+})();
+</script>
+<script>
+/* Botão "Baixar a aula para usar sem internet": monta um único arquivo .html com tudo dentro
+   (script, fontes, imagens e os sons do violão) e baixa no aparelho. */
+(function () {
+  if (window.__AULA_OFFLINE__ || location.protocol === 'file:') return;
+  var SONS = ["A2", "A3", "A4", "As2", "As3", "As4", "B2", "B3", "B4", "C3", "C4", "C5", "Cs3", "Cs4", "Cs5", "D3", "D4", "D5", "Ds3", "Ds4", "E2", "E3", "E4", "F2", "F3", "F4", "Fs2", "Fs3", "Fs4", "G2", "G3", "G4", "Gs2", "Gs3", "Gs4"];
+  var IMGS = ['img01', 'img02', 'img03', 'img04', 'img05'].map(function (n) { return 'assets/img/' + n + '.png'; });
+  var FONTES = ['01', '02', '03', '04', '05', '06', '07', '08'].map(function (n) { return 'assets/fonts/font' + n + '.ttf'; });
+  var NOME = 'Aula 10 - Acordes Tetrades (offline).html';
+  var sec = document.querySelector('deck-stage > section:nth-of-type(2) > div');
+  if (!sec) return;
+  var st = document.createElement('style');
+  st.textContent = '@media print{.baixar-offline{display:none!important}}.baixar-offline:disabled{opacity:.75;cursor:progress}';
+  document.head.appendChild(st);
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'baixar-offline';
+  b.setAttribute('aria-label', 'Baixar a aula para usar sem internet');
+  b.style.cssText = 'position:absolute;right:48px;bottom:44px;width:230px;display:flex;align-items:center;gap:12px;padding:12px 16px;border:2px solid #1A3A5C;border-radius:14px;background:#FFFFFF;color:#1A3A5C;font:700 18px/1.2 Calibri,Carlito,sans-serif;text-align:left;cursor:pointer';
+  b.innerHTML = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#9A6524" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span class="bo-txt">Baixar a aula para usar sem internet</span>';
+  sec.appendChild(b);
+  var txt = b.querySelector('.bo-txt');
+  function lerBlob(blob) { return new Promise(function (ok, no) { var r = new FileReader(); r.onload = function () { ok(r.result); }; r.onerror = no; r.readAsDataURL(blob); }); }
+  function pega(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error(url + ' ' + r.status); return r.blob(); }); }
+  b.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (b.disabled) return;
+    b.disabled = true;
+    var base = location.href.split('#')[0].split('?')[0];
+    var feitos = 0, total = SONS.length + IMGS.length + FONTES.length + 2;
+    function prog() { feitos++; txt.textContent = 'Preparando… ' + Math.round(feitos * 100 / total) + '%'; }
+    txt.textContent = 'Preparando… 0%';
+    var dados = {};
+    function carrega(lista, mapa, chave) {
+      return lista.reduce(function (p, u) {
+        return p.then(function () { return pega(u).then(lerBlob).then(function (d) { mapa[chave ? chave(u) : u] = d; prog(); }); });
+      }, Promise.resolve());
+    }
+    var html, js, sons = {};
+    fetch(base, { cache: 'no-cache' }).then(function (r) { return r.text(); }).then(function (t) { html = t; prog(); return fetch('deck-stage.js').then(function (r) { return r.text(); }); })
+      .then(function (t) { js = t; prog(); return carrega(IMGS.concat(FONTES), dados); })
+      .then(function () { return carrega(SONS.map(function (n) { return 'assets/guitar/' + n + '.mp3'; }), sons); })
+      .then(function () {
+        IMGS.concat(FONTES).forEach(function (u) { html = html.split(u).join(dados[u]); });
+        var pre = '<script>window.__AULA_OFFLINE__=true;window.__SONS_OFFLINE__=' + JSON.stringify(sons) +
+          ';(function(){var f=window.fetch;window.fetch=function(u,o){var k=(typeof u==="string")?u:(u&&u.url);var d=window.__SONS_OFFLINE__[k];return d?f(d,o):f(u,o);};})();<\/script>';
+        var tag = '<script src="deck-stage.js"><\/script>';
+        if (html.indexOf(tag) < 0) throw new Error('script do deck não encontrado');
+        html = html.split(tag).join(pre + '<script>' + js.split('<\/script').join('<\\/script') + '<\/script>');
+        var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = NOME;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
+        txt.textContent = 'Pronto! Arquivo baixado';
+        setTimeout(function () { txt.textContent = 'Baixar a aula para usar sem internet'; b.disabled = false; }, 4000);
+      })
+      .catch(function (err) {
+        console.warn('offline', err); txt.textContent = 'Não deu certo. Tente de novo';
+        setTimeout(function () { txt.textContent = 'Baixar a aula para usar sem internet'; b.disabled = false; }, 4000);
+      });
+  });
+})();
+</script>
+</body>
+</html>
